@@ -109,49 +109,49 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| MCORE-01 | — | Pending |
-| MCORE-02 | — | Pending |
-| MCORE-03 | — | Pending |
-| MCORE-04 | — | Pending |
-| MCORE-05 | — | Pending |
-| DATA-01 | — | Pending |
-| DATA-02 | — | Pending |
-| DATA-03 | — | Pending |
-| DATA-04 | — | Pending |
-| ANLY-01 | — | Pending |
-| ANLY-02 | — | Pending |
-| ANLY-03 | — | Pending |
-| ANLY-04 | — | Pending |
-| ANLY-05 | — | Pending |
-| RISK-01 | — | Pending |
-| RISK-02 | — | Pending |
-| BACK-01 | — | Pending |
-| BACK-02 | — | Pending |
-| TRNS-01 | — | Pending |
-| TRNS-02 | — | Pending |
-| TRNS-03 | — | Pending |
-| RSRC-01 | — | Pending |
-| RSRC-02 | — | Pending |
-| RPMT-01 | — | Pending |
-| RPMT-02 | — | Pending |
-| RPMT-03 | — | Pending |
-| ERR-01 | — | Pending |
-| ERR-02 | — | Pending |
-| ERR-03 | — | Pending |
-| DOCK-01 | — | Pending |
-| DOCK-02 | — | Pending |
-| DOCK-03 | — | Pending |
-| DOCK-04 | — | Pending |
-| DOCK-05 | — | Pending |
-| DOCK-06 | — | Pending |
-| DOCK-07 | — | Pending |
-| HLTH-01 | — | Pending |
+| MCORE-01 | Phase 1 | Pending |
+| MCORE-02 | Phase 1 | Pending |
+| MCORE-03 | Phase 1 | Pending |
+| MCORE-04 | Phase 1 | Pending |
+| MCORE-05 | Phase 1 | Pending |
+| DATA-01 | Phase 1 | Pending |
+| DATA-02 | Phase 1 | Pending |
+| DATA-03 | Phase 1 | Pending |
+| DATA-04 | Phase 1 | Pending |
+| ANLY-01 | Phase 1 | Pending |
+| ANLY-02 | Phase 1 | Pending |
+| ANLY-03 | Phase 1 | Pending |
+| ANLY-04 | Phase 1 | Pending |
+| ANLY-05 | Phase 1 | Pending |
+| RISK-01 | Phase 1 | Pending |
+| RISK-02 | Phase 1 | Pending |
+| BACK-01 | Phase 1 | Pending |
+| BACK-02 | Phase 1 | Pending |
+| ERR-01 | Phase 1 | Pending |
+| ERR-02 | Phase 1 | Pending |
+| ERR-03 | Phase 1 | Pending |
+| TRNS-01 | Phase 2 | Pending |
+| TRNS-02 | Phase 2 | Pending |
+| TRNS-03 | Phase 2 | Pending |
+| RSRC-01 | Phase 2 | Pending |
+| RSRC-02 | Phase 2 | Pending |
+| RPMT-01 | Phase 2 | Pending |
+| RPMT-02 | Phase 2 | Pending |
+| RPMT-03 | Phase 2 | Pending |
+| HLTH-01 | Phase 2 | Pending |
+| DOCK-01 | Phase 3 | Pending |
+| DOCK-02 | Phase 3 | Pending |
+| DOCK-03 | Phase 3 | Pending |
+| DOCK-04 | Phase 3 | Pending |
+| DOCK-05 | Phase 3 | Pending |
+| DOCK-06 | Phase 3 | Pending |
+| DOCK-07 | Phase 3 | Pending |
 
 **Coverage:**
 - v1 requirements: 37 total
-- Mapped to phases: 0
-- Unmapped: 37 ⚠️
+- Mapped to phases: 37
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-04-26*
-*Last updated: 2026-04-26 after initial definition*
+*Last updated: 2026-04-26 after roadmap creation*
