@@ -28,12 +28,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. An MCP client can call `get_prices`, `get_financial_metrics`, `get_insider_trades`, and `get_company_news` and receive real financial data for any valid ticker
   4. An MCP client can call `run_backtest` and receive performance metrics (Sharpe, Sortino, max drawdown) with progress notifications during execution
   5. When API keys are missing or data fetches fail, tools return structured error responses with clear messages instead of exceptions or silent failures
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
-- [ ] 01-03: TBD
+- [ ] 01-01: MCP 服务器基础设施 + 数据获取工具 (Wave 1)
+- [ ] 01-02: 分析师 + 风险管理 + 投资组合工具 (Wave 1)
+- [ ] 01-03: 回测工具 + FastAPI 集成 + 错误处理 (Wave 2)
 
 ### Phase 2: Transport, Discovery & Health
 **Goal**: The MCP server is accessible via both stdio and HTTP transports, self-documenting through Resources and Prompts, and health-checkable
@@ -76,6 +76,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. MCP Server Core & Tool Adapters | 0/3 | Not started | - |
+| 1. MCP Server Core & Tool Adapters | 0/3 | Planned | - |
 | 2. Transport, Discovery & Health | 0/3 | Not started | - |
 | 3. Docker Containerization & Agent Network | 0/3 | Not started | - |
