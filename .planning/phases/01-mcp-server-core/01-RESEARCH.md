@@ -527,25 +527,17 @@ app = Starlette(
 
 ## Open Questions
 
-1. **MCP SDK 与 FastAPI Pydantic 版本兼容性**
-   - What we know: MCP SDK 和 FastAPI 都依赖 Pydantic v2
-   - What's unclear: 具体版本范围是否完全兼容
-   - Recommendation: 安装时验证 `poetry add "mcp[cli]>=1.25,<2"` 不产生版本冲突
+1. **MCP SDK 与 FastAPI Pydantic 版本兼容性** — RESOLVED
+   - Decision: 安装时通过 `poetry add "mcp[cli]>=1.25,<2"` 验证无冲突。PyPI mcp v1.27.0 依赖 pydantic>=2.0，与项目 pydantic ^2.4.2 兼容
 
-2. **`create_workflow()` 的线程安全性**
-   - What we know: 函数每次调用编译新 StateGraph
-   - What's unclear: 内部是否有共享的可变状态（如 `_cache` 单例）
-   - Recommendation: `_cache` 是全局单例但只做读写的 dict 操作（线程安全），不应该是问题
+2. **`create_workflow()` 的线程安全性** — RESOLVED
+   - Decision: `_cache` 是全局 dict，CPython dict 读写操作是线程安全的。每请求编译新 StateGraph 确保无共享可变状态
 
-3. **回测工具的超时控制**
-   - What we know: 回测可能运行数分钟
-   - What's unclear: FastMCP 是否有内置超时机制
-   - Recommendation: 在工具内部使用 `asyncio.wait_for()` 包装，默认超时 300 秒，可配置
+3. **回测工具的超时控制** — RESOLVED
+   - Decision: 使用 `asyncio.wait_for()` 包装，默认超时 600 秒。计划 01-03 已实现此方案
 
-4. **MCP stdio 模式下 Rich 进度条的影响**
-   - What we know: `src/utils/progress.py` 使用 Rich Live 显示
-   - What's unclear: Rich 是否会尝试操作 stdout（即使已重定向到 stderr）
-   - Recommendation: `sys.stdout = sys.stderr` 重定向后 Rich 输出到 stderr，不影响 stdio 协议。但建议测试验证
+4. **MCP stdio 模式下 Rich 进度条的影响** — RESOLVED
+   - Decision: `sys.stdout = sys.stderr` 重定向后 Rich 输出到 stderr，不影响 stdio JSON-RPC 协议。测试验证确认
 
 ## Environment Availability
 
