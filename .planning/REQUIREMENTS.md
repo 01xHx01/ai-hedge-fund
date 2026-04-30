@@ -10,7 +10,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### MCP Server Core
 
 - [x] **MCORE-01**: MCP server uses official `mcp[cli]>=1.25,<2` SDK with FastMCP, mounted as ASGI sub-app on FastAPI
-- [ ] **MCORE-02**: FastAPI deprecated `@app.on_event("startup")` migrated to modern lifespan context manager
+- [x] **MCORE-02**: FastAPI deprecated `@app.on_event("startup")` migrated to modern lifespan context manager
 - [x] **MCORE-03**: All sync agent/data calls wrapped with `asyncio.to_thread()` to avoid blocking event loop
 - [x] **MCORE-04**: stdout suppressed in MCP stdio mode (redirect to stderr) to prevent protocol corruption
 - [x] **MCORE-05**: Each MCP request compiles a fresh LangGraph StateGraph for thread safety
@@ -37,8 +37,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### MCP Tools — Backtesting
 
-- [ ] **BACK-01**: Tool `run_backtest` runs strategy backtest over a date range and returns performance metrics
-- [ ] **BACK-02**: Backtest tool sends progress notifications via `ctx.report_progress()` for long-running operations
+- [x] **BACK-01**: Tool `run_backtest` runs strategy backtest over a date range and returns performance metrics
+- [x] **BACK-02**: Backtest tool sends progress notifications via `ctx.report_progress()` for long-running operations
 
 ### MCP Transport
 
@@ -110,7 +110,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | MCORE-01 | Phase 1 | Done (01-01) |
-| MCORE-02 | Phase 1 | Pending |
+| MCORE-02 | Phase 1 | Done (01-03) |
 | MCORE-03 | Phase 1 | Done (01-01) |
 | MCORE-04 | Phase 1 | Done (01-01) |
 | MCORE-05 | Phase 1 | Done (01-02) |
@@ -125,8 +125,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ANLY-05 | Phase 1 | Done (01-02) |
 | RISK-01 | Phase 1 | Done (01-02) |
 | RISK-02 | Phase 1 | Done (01-02) |
-| BACK-01 | Phase 1 | Pending |
-| BACK-02 | Phase 1 | Pending |
+| BACK-01 | Phase 1 | Done (01-03) |
+| BACK-02 | Phase 1 | Done (01-03) |
 | ERR-01 | Phase 1 | Done (01-01) |
 | ERR-02 | Phase 1 | Done (01-01) |
 | ERR-03 | Phase 1 | Done (01-01) |
@@ -154,4 +154,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-04-26*
-*Last updated: 2026-04-30 after plan 01-02 completion*
+*Last updated: 2026-04-30 after plan 01-03 completion*

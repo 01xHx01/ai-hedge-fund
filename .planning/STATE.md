@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-04-26)
 ## Current Position
 
 Phase: 1 of 3 (MCP Server Core & Tool Adapters)
-Plan: 2 of 3 in current phase
-Status: Executing
-Last activity: 2026-04-30 -- Plan 01-02 completed
+Plan: 3 of 3 in current phase (COMPLETE)
+Status: Phase 1 Complete
+Last activity: 2026-04-30 -- Plan 01-03 completed
 
-Progress: [████████░░] 67%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: ~40 min
-- Total execution time: ~1.4 hours
+- Total plans completed: 3
+- Average duration: ~31 min
+- Total execution time: ~1.5 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-mcp-server-core | 2/3 | 81 min | 40 min |
+| 01-mcp-server-core | 3/3 | 92 min | 31 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (58min), 01-02 (23min)
-- Trend: Second plan faster, test infrastructure established
+- Last 5 plans: 01-01 (58min), 01-02 (23min), 01-03 (11min)
+- Trend: Accelerating as infrastructure matures
 
 *Updated after each plan completion*
 
@@ -49,6 +49,9 @@ Recent decisions affecting current work:
 - 01-02: ANALYST_CONFIG lazy-imported inside run_analyst to avoid numpy crash at module load time
 - 01-02: sys.modules mock pattern extended with all 19 agent modules for test isolation
 - 01-02: Test mocks configured via sys.modules direct access for lazy import reference consistency
+- 01-03: BacktestEngine mock via sys.modules (same pattern as analysts/risk tests) due to lazy import
+- 01-03: combined_lifespan uses AsyncExitStack to compose MCP session_manager + DB init + API keys cache + Ollama check
+- 01-03: Module-level Base.metadata.create_all removed, moved into lifespan context
 
 ### Pending Todos
 
@@ -68,5 +71,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-30
-Stopped at: Completed 01-02-PLAN.md
-Resume file: .planning/phases/01-mcp-server-core/01-03-PLAN.md
+Stopped at: Completed 01-03-PLAN.md -- Phase 1 complete
+Resume file: None (Phase 1 finished)

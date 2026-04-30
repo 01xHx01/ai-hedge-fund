@@ -12,7 +12,7 @@ Transform the existing AI hedge fund analysis engine into a Docker-containerized
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: MCP Server Core & Tool Adapters** - FastMCP server with all analyst, data, risk, portfolio, and backtest tools plus error handling
+- [x] **Phase 1: MCP Server Core & Tool Adapters** - FastMCP server with all analyst, data, risk, portfolio, and backtest tools plus error handling
 - [ ] **Phase 2: Transport, Discovery & Health** - Dual transport (stdio + Streamable HTTP), MCP Resources/Prompts, and health endpoint
 - [ ] **Phase 3: Docker Containerization & Agent Network** - Single-container Docker image, Compose orchestration, and external agent validation
 
@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 Plans:
 - [x] 01-01: MCP 服务器基础设施 + 数据获取工具 (Wave 1)
 - [x] 01-02: 分析师 + 风险管理 + 投资组合工具 (Wave 1)
-- [ ] 01-03: 回测工具 + FastAPI 集成 + 错误处理 (Wave 2)
+- [x] 01-03: 回测工具 + FastAPI 集成 + 错误处理 (Wave 2)
 
 ### Phase 2: Transport, Discovery & Health
 **Goal**: The MCP server is accessible via both stdio and HTTP transports, self-documenting through Resources and Prompts, and health-checkable
@@ -76,6 +76,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. MCP Server Core & Tool Adapters | 2/3 | Executing | 2026-04-30 |
+| 1. MCP Server Core & Tool Adapters | 3/3 | Complete | 2026-04-30 |
 | 2. Transport, Discovery & Health | 0/3 | Not started | - |
 | 3. Docker Containerization & Agent Network | 0/3 | Not started | - |
