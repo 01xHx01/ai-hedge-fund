@@ -1,7 +1,8 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import logging
-import asyncio
+import contextlib
 
 from app.backend.routes import api_router
 from app.backend.database.connection import engine
@@ -12,10 +13,60 @@ from app.backend.services.ollama_service import ollama_service
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="AI Hedge Fund API", description="Backend API for AI Hedge Fund", version="0.1.0")
 
-# Initialize database tables (this is safe to run multiple times)
-Base.metadata.create_all(bind=engine)
+@asynccontextmanager
+async def combined_lifespan(app: FastAPI):
+    """Combined lifespan: FastAPI startup + MCP session manager per MCORE-02.
+
+    Merged from:
+    - Old @app.on_event("startup") for Ollama check
+    - MCP session_manager.run() for MCP protocol
+    - API keys cache loading per D-04
+    """
+    async with contextlib.AsyncExitStack() as stack:
+        # 1. MCP session manager
+        from src.mcp_server.server import mcp
+        await stack.enter_async_context(mcp.session_manager.run())
+
+        # 2. Create database tables (idempotent)
+        Base.metadata.create_all(bind=engine)
+
+        # 3. Load API keys cache per D-04
+        from src.mcp_server.api_keys import load_api_keys_cache
+        load_api_keys_cache()
+
+        # 4. Check Ollama availability (original startup logic)
+        try:
+            logger.info("Checking Ollama availability...")
+            status = await ollama_service.check_ollama_status()
+
+            if status["installed"]:
+                if status["running"]:
+                    logger.info(f"Ollama is installed and running at {status['server_url']}")
+                    if status["available_models"]:
+                        logger.info(f"Available models: {', '.join(status['available_models'])}")
+                    else:
+                        logger.info("No models are currently downloaded")
+                else:
+                    logger.info("Ollama is installed but not running")
+                    logger.info("You can start it from the Settings page or manually with 'ollama serve'")
+            else:
+                logger.info("Ollama is not installed. Install it to use local models.")
+                logger.info("Visit https://ollama.com to download and install Ollama")
+
+        except Exception as e:
+            logger.warning(f"Could not check Ollama status: {e}")
+            logger.info("Ollama integration is available if you install it later")
+
+        yield  # App is running
+
+
+app = FastAPI(
+    title="AI Hedge Fund API",
+    description="Backend API for AI Hedge Fund",
+    version="0.1.0",
+    lifespan=combined_lifespan,
+)
 
 # Configure CORS
 app.add_middleware(
@@ -29,27 +80,6 @@ app.add_middleware(
 # Include all routes
 app.include_router(api_router)
 
-@app.on_event("startup")
-async def startup_event():
-    """Startup event to check Ollama availability."""
-    try:
-        logger.info("Checking Ollama availability...")
-        status = await ollama_service.check_ollama_status()
-        
-        if status["installed"]:
-            if status["running"]:
-                logger.info(f"✓ Ollama is installed and running at {status['server_url']}")
-                if status["available_models"]:
-                    logger.info(f"✓ Available models: {', '.join(status['available_models'])}")
-                else:
-                    logger.info("ℹ No models are currently downloaded")
-            else:
-                logger.info("ℹ Ollama is installed but not running")
-                logger.info("ℹ You can start it from the Settings page or manually with 'ollama serve'")
-        else:
-            logger.info("ℹ Ollama is not installed. Install it to use local models.")
-            logger.info("ℹ Visit https://ollama.com to download and install Ollama")
-            
-    except Exception as e:
-        logger.warning(f"Could not check Ollama status: {e}")
-        logger.info("ℹ Ollama integration is available if you install it later")
+# Mount MCP sub-app per MCORE-01
+from src.mcp_server.server import mcp_app
+app.mount("/mcp", mcp_app)
