@@ -9,18 +9,18 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### MCP Server Core
 
-- [ ] **MCORE-01**: MCP server uses official `mcp[cli]>=1.25,<2` SDK with FastMCP, mounted as ASGI sub-app on FastAPI
+- [x] **MCORE-01**: MCP server uses official `mcp[cli]>=1.25,<2` SDK with FastMCP, mounted as ASGI sub-app on FastAPI
 - [ ] **MCORE-02**: FastAPI deprecated `@app.on_event("startup")` migrated to modern lifespan context manager
-- [ ] **MCORE-03**: All sync agent/data calls wrapped with `asyncio.to_thread()` to avoid blocking event loop
-- [ ] **MCORE-04**: stdout suppressed in MCP stdio mode (redirect to stderr) to prevent protocol corruption
+- [x] **MCORE-03**: All sync agent/data calls wrapped with `asyncio.to_thread()` to avoid blocking event loop
+- [x] **MCORE-04**: stdout suppressed in MCP stdio mode (redirect to stderr) to prevent protocol corruption
 - [ ] **MCORE-05**: Each MCP request compiles a fresh LangGraph StateGraph for thread safety
 
 ### MCP Tools — Data Fetching
 
-- [ ] **DATA-01**: Tool `get_prices` returns historical price data for a ticker and date range
-- [ ] **DATA-02**: Tool `get_financial_metrics` returns financial metrics for a ticker
-- [ ] **DATA-03**: Tool `get_insider_trades` returns insider trade data for a ticker
-- [ ] **DATA-04**: Tool `get_company_news` returns company news for a ticker
+- [x] **DATA-01**: Tool `get_prices` returns historical price data for a ticker and date range
+- [x] **DATA-02**: Tool `get_financial_metrics` returns financial metrics for a ticker
+- [x] **DATA-03**: Tool `get_insider_trades` returns insider trade data for a ticker
+- [x] **DATA-04**: Tool `get_company_news` returns company news for a ticker
 
 ### MCP Tools — Analyst Agents
 
@@ -56,9 +56,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Error Handling
 
-- [ ] **ERR-01**: All MCP tools return structured error responses (`isError=True`) instead of raising exceptions
-- [ ] **ERR-02**: Missing API keys produce clear user-friendly error messages at tool invocation time
-- [ ] **ERR-03**: Long-running tools respect configurable timeout limits
+- [x] **ERR-01**: All MCP tools return structured error responses (`isError=True`) instead of raising exceptions
+- [x] **ERR-02**: Missing API keys produce clear user-friendly error messages at tool invocation time
+- [x] **ERR-03**: Long-running tools respect configurable timeout limits
 
 ### Docker Containerization
 
@@ -109,15 +109,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| MCORE-01 | Phase 1 | Pending |
+| MCORE-01 | Phase 1 | Done (01-01) |
 | MCORE-02 | Phase 1 | Pending |
-| MCORE-03 | Phase 1 | Pending |
-| MCORE-04 | Phase 1 | Pending |
+| MCORE-03 | Phase 1 | Done (01-01) |
+| MCORE-04 | Phase 1 | Done (01-01) |
 | MCORE-05 | Phase 1 | Pending |
-| DATA-01 | Phase 1 | Pending |
-| DATA-02 | Phase 1 | Pending |
-| DATA-03 | Phase 1 | Pending |
-| DATA-04 | Phase 1 | Pending |
+| DATA-01 | Phase 1 | Done (01-01) |
+| DATA-02 | Phase 1 | Done (01-01) |
+| DATA-03 | Phase 1 | Done (01-01) |
+| DATA-04 | Phase 1 | Done (01-01) |
 | ANLY-01 | Phase 1 | Pending |
 | ANLY-02 | Phase 1 | Pending |
 | ANLY-03 | Phase 1 | Pending |
@@ -127,9 +127,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RISK-02 | Phase 1 | Pending |
 | BACK-01 | Phase 1 | Pending |
 | BACK-02 | Phase 1 | Pending |
-| ERR-01 | Phase 1 | Pending |
-| ERR-02 | Phase 1 | Pending |
-| ERR-03 | Phase 1 | Pending |
+| ERR-01 | Phase 1 | Done (01-01) |
+| ERR-02 | Phase 1 | Done (01-01) |
+| ERR-03 | Phase 1 | Done (01-01) |
 | TRNS-01 | Phase 2 | Pending |
 | TRNS-02 | Phase 2 | Pending |
 | TRNS-03 | Phase 2 | Pending |

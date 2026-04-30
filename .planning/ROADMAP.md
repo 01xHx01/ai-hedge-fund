@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: MCP 服务器基础设施 + 数据获取工具 (Wave 1)
+- [x] 01-01: MCP 服务器基础设施 + 数据获取工具 (Wave 1)
 - [ ] 01-02: 分析师 + 风险管理 + 投资组合工具 (Wave 1)
 - [ ] 01-03: 回测工具 + FastAPI 集成 + 错误处理 (Wave 2)
 
@@ -76,6 +76,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. MCP Server Core & Tool Adapters | 0/3 | Planned | - |
+| 1. MCP Server Core & Tool Adapters | 1/3 | Executing | 2026-04-30 |
 | 2. Transport, Discovery & Health | 0/3 | Not started | - |
 | 3. Docker Containerization & Agent Network | 0/3 | Not started | - |
