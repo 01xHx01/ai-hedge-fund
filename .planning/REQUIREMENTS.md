@@ -13,7 +13,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **MCORE-02**: FastAPI deprecated `@app.on_event("startup")` migrated to modern lifespan context manager
 - [x] **MCORE-03**: All sync agent/data calls wrapped with `asyncio.to_thread()` to avoid blocking event loop
 - [x] **MCORE-04**: stdout suppressed in MCP stdio mode (redirect to stderr) to prevent protocol corruption
-- [ ] **MCORE-05**: Each MCP request compiles a fresh LangGraph StateGraph for thread safety
+- [x] **MCORE-05**: Each MCP request compiles a fresh LangGraph StateGraph for thread safety
 
 ### MCP Tools — Data Fetching
 
@@ -24,16 +24,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### MCP Tools — Analyst Agents
 
-- [ ] **ANLY-01**: Tool `run_analyst` runs a single specified analyst agent and returns its trading signal
-- [ ] **ANLY-02**: Tool `run_hedge_fund` runs the full pipeline (all analysts parallel → risk → portfolio) and returns final decisions
-- [ ] **ANLY-03**: All 19 analyst agents auto-discovered from `ANALYST_CONFIG` as callable tools
-- [ ] **ANLY-04**: Caller can specify which analysts to include in a pipeline run via `analysts` parameter
-- [ ] **ANLY-05**: Caller can specify LLM model provider per tool call via `model_provider` and `model_name` parameters
+- [x] **ANLY-01**: Tool `run_analyst` runs a single specified analyst agent and returns its trading signal
+- [x] **ANLY-02**: Tool `run_hedge_fund` runs the full pipeline (all analysts parallel -> risk -> portfolio) and returns final decisions
+- [x] **ANLY-03**: All 19 analyst agents auto-discovered from `ANALYST_CONFIG` as callable tools
+- [x] **ANLY-04**: Caller can specify which analysts to include in a pipeline run via `analysts` parameter
+- [x] **ANLY-05**: Caller can specify LLM model provider per tool call via `model_provider` and `model_name` parameters
 
 ### MCP Tools — Risk & Portfolio
 
-- [ ] **RISK-01**: Tool `run_risk_management` runs risk management agent and returns position limits
-- [ ] **RISK-02**: Tool `run_portfolio_management` runs portfolio manager and returns buy/sell/hold decisions
+- [x] **RISK-01**: Tool `run_risk_management` runs risk management agent and returns position limits
+- [x] **RISK-02**: Tool `run_portfolio_management` runs portfolio manager and returns buy/sell/hold decisions
 
 ### MCP Tools — Backtesting
 
@@ -113,18 +113,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MCORE-02 | Phase 1 | Pending |
 | MCORE-03 | Phase 1 | Done (01-01) |
 | MCORE-04 | Phase 1 | Done (01-01) |
-| MCORE-05 | Phase 1 | Pending |
+| MCORE-05 | Phase 1 | Done (01-02) |
 | DATA-01 | Phase 1 | Done (01-01) |
 | DATA-02 | Phase 1 | Done (01-01) |
 | DATA-03 | Phase 1 | Done (01-01) |
 | DATA-04 | Phase 1 | Done (01-01) |
-| ANLY-01 | Phase 1 | Pending |
-| ANLY-02 | Phase 1 | Pending |
-| ANLY-03 | Phase 1 | Pending |
-| ANLY-04 | Phase 1 | Pending |
-| ANLY-05 | Phase 1 | Pending |
-| RISK-01 | Phase 1 | Pending |
-| RISK-02 | Phase 1 | Pending |
+| ANLY-01 | Phase 1 | Done (01-02) |
+| ANLY-02 | Phase 1 | Done (01-02) |
+| ANLY-03 | Phase 1 | Done (01-02) |
+| ANLY-04 | Phase 1 | Done (01-02) |
+| ANLY-05 | Phase 1 | Done (01-02) |
+| RISK-01 | Phase 1 | Done (01-02) |
+| RISK-02 | Phase 1 | Done (01-02) |
 | BACK-01 | Phase 1 | Pending |
 | BACK-02 | Phase 1 | Pending |
 | ERR-01 | Phase 1 | Done (01-01) |
@@ -154,4 +154,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-04-26*
-*Last updated: 2026-04-26 after roadmap creation*
+*Last updated: 2026-04-30 after plan 01-02 completion*

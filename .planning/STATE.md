@@ -5,33 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-04-26)
 
 **Core value:** MCP server reliably exposes all core trading analysis capabilities; external agents can invoke analysts, risk management, backtesting, and data fetching via standard MCP protocol (stdio + Streamable HTTP)
-**Current focus:** Phase 1 — MCP Server Core & Tool Adapters (执行中)
+**Current focus:** Phase 1 -- MCP Server Core & Tool Adapters (executing)
 
 ## Current Position
 
 Phase: 1 of 3 (MCP Server Core & Tool Adapters)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: Executing
-Last activity: 2026-04-30 — Plan 01-01 completed
+Last activity: 2026-04-30 -- Plan 01-02 completed
 
-Progress: [████░░░░░░] 40%
+Progress: [████████░░] 67%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: ~58 min
-- Total execution time: ~1 hours
+- Total plans completed: 2
+- Average duration: ~40 min
+- Total execution time: ~1.4 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-mcp-server-core | 1/3 | 58 min | 58 min |
+| 01-mcp-server-core | 2/3 | 81 min | 40 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (58min)
-- Trend: First plan completed
+- Last 5 plans: 01-01 (58min), 01-02 (23min)
+- Trend: Second plan faster, test infrastructure established
 
 *Updated after each plan completion*
 
@@ -46,6 +46,9 @@ Recent decisions affecting current work:
 - 01-01: FastAPI upgraded to >=0.115.0 for anyio compatibility with mcp SDK
 - 01-01: Poetry env uses Python 3.13 (3.14 lacks jiter pre-built wheel)
 - 01-01: ToolError imported from mcp.server.fastmcp.exceptions
+- 01-02: ANALYST_CONFIG lazy-imported inside run_analyst to avoid numpy crash at module load time
+- 01-02: sys.modules mock pattern extended with all 19 agent modules for test isolation
+- 01-02: Test mocks configured via sys.modules direct access for lazy import reference consistency
 
 ### Pending Todos
 
@@ -65,5 +68,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-04-30
-Stopped at: Completed 01-01-PLAN.md
-Resume file: .planning/phases/01-mcp-server-core/01-02-PLAN.md
+Stopped at: Completed 01-02-PLAN.md
+Resume file: .planning/phases/01-mcp-server-core/01-03-PLAN.md
