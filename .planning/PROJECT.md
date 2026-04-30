@@ -30,7 +30,7 @@ MCP 服务器可靠地暴露所有核心交易分析能力，外部 agent 能通
 
 <!-- Current scope. Building toward these. -->
 
-- [ ] MCP 服务器实现（暴露分析师、风险/组合、回测、数据获取能力为 MCP tools）
+- [x] MCP 服务器实现（暴露分析师、风险/组合、回测、数据获取能力为 MCP tools） — Validated in Phase 1: MCP Server Core
 - [ ] MCP stdio 传输支持（同容器/本地调用）
 - [ ] MCP Streamable HTTP 传输支持（跨容器网络调用）
 - [ ] Docker 单容器打包（MCP server + FastAPI + 前端 + 核心引擎）
