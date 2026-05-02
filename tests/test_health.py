@@ -84,7 +84,7 @@ class TestHlth01HealthCheck:
         with (
             patch("src.mcp_server.health._get_mcp_instance", return_value=mock_mcp),
             patch("src.mcp_server.api_keys._api_keys_cache", {}),
-            patch.dict(os.environ, {}, clear=False),
+            patch("app.backend.database.connection.engine", mock_engine),
         ):
             env_backup = os.environ.pop("FINANCIAL_DATASETS_API_KEY", None)
             try:
@@ -136,7 +136,7 @@ class TestHlth01HealthCheck:
         with (
             patch("src.mcp_server.health._get_mcp_instance", return_value=mock_mcp),
             patch("src.mcp_server.api_keys._api_keys_cache", {}),
-            patch.dict(os.environ, {}, clear=False),
+            patch("app.backend.database.connection.engine", mock_engine),
         ):
             env_backup = os.environ.pop("FINANCIAL_DATASETS_API_KEY", None)
             try:
@@ -195,7 +195,7 @@ class TestD09HealthResource:
             details={},
         )
 
-        with patch("src.mcp_server.resources.health.check_health", return_value=mock_status):
+        with patch("src.mcp_server.health.check_health", return_value=mock_status):
             resource_fn = server._resource_manager._resources["health://status"].fn
             result = await resource_fn()
             assert isinstance(result, dict)
