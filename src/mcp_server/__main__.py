@@ -4,7 +4,7 @@ Supports:
   - stdio transport: python -m src.mcp_server
   - HTTP transport:  python -m src.mcp_server --transport http
 
-Per D-11: Process-level stdout redirect in stdio mode
+Per D-11: Logging and print() redirect to stderr in stdio mode
 Per D-12: Only redirect in stdio mode, not HTTP
 Per D-13: No modifications to existing print() calls
 Per MCORE-04: stdout suppression prevents protocol corruption
@@ -12,6 +12,7 @@ Per MCORE-04: stdout suppression prevents protocol corruption
 import sys
 import argparse
 import logging
+import builtins
 
 logger = logging.getLogger(__name__)
 
@@ -37,12 +38,30 @@ def main():
     )
     args = parser.parse_args()
 
-    # Per D-11: Process-level stdout redirect for stdio mode
+    # Per D-11: Redirect logging and print() to stderr in stdio mode
     # Per D-12: Only redirect in stdio mode
     # Per D-13: No modifications to existing print() calls
+    # Per MCORE-04: Keep sys.stdout.buffer intact for MCP protocol
+    # NOTE: We cannot do sys.stdout = sys.stderr because the MCP SDK
+    # writes protocol messages to sys.stdout.buffer. Redirecting sys.stdout
+    # would redirect protocol output to stderr, breaking the transport.
+    # Instead, we redirect logging handlers and builtins.print to stderr.
     if args.transport == "stdio":
-        sys.stdout = sys.stderr
-        logger.info("stdout redirected to stderr for stdio transport (D-11)")
+        _original_print = builtins.print
+
+        def _redirected_print(*args, **kwargs):
+            kwargs.setdefault("file", sys.stderr)
+            _original_print(*args, **kwargs)
+
+        builtins.print = _redirected_print
+
+        # Configure root logger to write to stderr
+        logging.basicConfig(
+            level=logging.INFO,
+            stream=sys.stderr,
+            force=True,
+        )
+        logger.info("stdout redirect active for stdio transport (D-11)")
 
     from src.mcp_server.server import mcp
 

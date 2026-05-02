@@ -13,3 +13,14 @@ def register_all_tools(mcp_server: FastMCP) -> None:
     register_analyst_tools(mcp_server)
     register_risk_portfolio_tools(mcp_server)
     register_backtest_tools(mcp_server)
+
+
+def register_all(mcp_server: FastMCP) -> None:
+    """Register all tools, resources, and prompts."""
+    register_all_tools(mcp_server)
+
+    from src.mcp_server.resources import register_resources
+    from src.mcp_server.prompts import register_prompts
+
+    register_resources(mcp_server)
+    register_prompts(mcp_server)
