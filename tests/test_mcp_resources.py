@@ -198,3 +198,154 @@ class TestAnalystStats:
         assert result["bullish_rate"] == 0.0
         assert result["avg_confidence"] == 0.0
         assert result["last_called_at"] is None
+
+
+# --- Task 2: MCP Resources registration tests ---
+
+
+def _make_mock_analyst_config(count=19):
+    """Create a mock ANALYST_CONFIG with the given number of analysts."""
+    config = {}
+    analyst_names = [
+        "aswath_damodaran", "ben_graham", "bill_ackman", "cathie_wood",
+        "charlie_munger", "michael_burry", "mohnish_pabrai", "nassim_taleb",
+        "peter_lynch", "phil_fisher", "rakesh_jhunjhunwala",
+        "stanley_druckenmiller", "warren_buffett", "technicals",
+        "fundamentals", "valuation", "sentiment", "news_sentiment",
+        "growth_agent",
+    ]
+    for i, name in enumerate(analyst_names[:count]):
+        config[name] = {
+            "display_name": f"Analyst {i+1}",
+            "description": f"Description for analyst {i+1}",
+            "investing_style": f"Style {i+1}",
+            "agent_func": MagicMock(),
+            "type": "analyst",
+            "order": i,
+        }
+    return config
+
+
+@pytest.fixture
+def mcp_with_resources():
+    """Create a FastMCP instance with analyst resources registered."""
+    server = FastMCP("Test Resources", stateless_http=True, json_response=True)
+    from src.mcp_server.resources.analysts import register_analyst_resources
+    register_analyst_resources(server)
+    return server
+
+
+class TestRsrc01AnalystProfile:
+    """RSRC-01: analyst://{analyst_id} returns analyst profile with performance stats."""
+
+    @pytest.mark.asyncio
+    async def test_analyst_resource_returns_full_profile(self, mcp_with_resources):
+        """analyst://warren_buffett returns dict with all 10 required fields."""
+        mock_config = _make_mock_analyst_config(19)
+        mock_stats = {
+            "total_calls": 10,
+            "bullish_rate": 0.7,
+            "avg_confidence": 75.0,
+            "last_called_at": "2026-01-15T12:00:00+00:00",
+        }
+
+        with patch("src.utils.analysts.ANALYST_CONFIG", mock_config):
+            with patch("src.mcp_server.stats.get_analyst_stats", return_value=mock_stats):
+                template = mcp_with_resources._resource_manager._templates["analyst://{analyst_id}"]
+                result = await template.fn(analyst_id="warren_buffett")
+
+        assert isinstance(result, dict)
+        assert result["analyst_id"] == "warren_buffett"
+        assert result["display_name"] == "Analyst 13"
+        assert result["description"] == "Description for analyst 13"
+        assert result["investing_style"] == "Style 13"
+        assert result["type"] == "analyst"
+        assert result["order"] == 12
+        assert result["total_calls"] == 10
+        assert result["bullish_rate"] == 0.7
+        assert result["avg_confidence"] == 75.0
+        assert result["last_called_at"] == "2026-01-15T12:00:00+00:00"
+
+    @pytest.mark.asyncio
+    async def test_analyst_resource_invalid_id_returns_error(self, mcp_with_resources):
+        """analyst://invalid_id returns error dict (not crash)."""
+        mock_config = _make_mock_analyst_config(1)
+
+        with patch("src.utils.analysts.ANALYST_CONFIG", mock_config):
+            template = mcp_with_resources._resource_manager._templates["analyst://{analyst_id}"]
+            result = await template.fn(analyst_id="nonexistent_analyst")
+
+        assert isinstance(result, dict)
+        assert "error" in result
+        assert "nonexistent_analyst" in result["error"]
+        assert "available_analysts" in result
+
+
+class TestRsrc02AnalystsList:
+    """RSRC-02: analysts://list returns all 19 analysts with full details."""
+
+    @pytest.mark.asyncio
+    async def test_analysts_list_returns_19_analysts(self, mcp_with_resources):
+        """analysts://list returns list of 19 dicts, each with all required fields."""
+        mock_config = _make_mock_analyst_config(19)
+        mock_stats = {
+            "total_calls": 5,
+            "bullish_rate": 0.6,
+            "avg_confidence": 70.0,
+            "last_called_at": "2026-01-15T12:00:00+00:00",
+        }
+
+        with patch("src.utils.analysts.ANALYST_CONFIG", mock_config):
+            with patch("src.mcp_server.stats.get_analyst_stats", return_value=mock_stats):
+                resource = mcp_with_resources._resource_manager._resources["analysts://list"]
+                result = await resource.fn()
+
+        assert isinstance(result, list)
+        assert len(result) == 19
+
+        # Check first entry has all required fields
+        entry = result[0]
+        required_fields = [
+            "analyst_id", "display_name", "description", "investing_style",
+            "type", "order", "total_calls", "bullish_rate", "avg_confidence",
+            "last_called_at",
+        ]
+        for field in required_fields:
+            assert field in entry, f"Missing field {field} in analysts list entry"
+
+    @pytest.mark.asyncio
+    async def test_analysts_list_returns_dict_not_str(self, mcp_with_resources):
+        """Resources return dict (not str) for correct JSON serialization."""
+        mock_config = _make_mock_analyst_config(1)
+
+        with patch("src.utils.analysts.ANALYST_CONFIG", mock_config):
+            with patch("src.mcp_server.stats.get_analyst_stats", return_value={
+                "total_calls": 0, "bullish_rate": 0.0, "avg_confidence": 0.0, "last_called_at": None,
+            }):
+                resource = mcp_with_resources._resource_manager._resources["analysts://list"]
+                result = await resource.fn()
+
+        assert isinstance(result, list)
+        for entry in result:
+            assert isinstance(entry, dict)
+
+
+class TestResourceRegistration:
+    """Verify resources are registered on FastMCP instance."""
+
+    def test_analyst_resources_registered(self, mcp_with_resources):
+        """Both analyst://{analyst_id} and analysts://list are registered."""
+        templates = mcp_with_resources._resource_manager._templates
+        resources = mcp_with_resources._resource_manager._resources
+        assert "analyst://{analyst_id}" in templates
+        assert "analysts://list" in resources
+
+    def test_analyst_resource_has_json_mime_type(self, mcp_with_resources):
+        """analyst:// resource has mime_type=application/json."""
+        template = mcp_with_resources._resource_manager._templates["analyst://{analyst_id}"]
+        assert template.mime_type == "application/json"
+
+    def test_analysts_list_resource_has_json_mime_type(self, mcp_with_resources):
+        """analysts://list resource has mime_type=application/json."""
+        resource = mcp_with_resources._resource_manager._resources["analysts://list"]
+        assert resource.mime_type == "application/json"
