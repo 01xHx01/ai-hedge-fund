@@ -82,4 +82,4 @@ app.include_router(api_router)
 
 # Mount MCP sub-app per MCORE-01
 from src.mcp_server.server import mcp_app
-app.mount("/mcp", mcp_app)
+app.mount("/mcp", mcp_app)  # Note: FastAPI mount redirects /mcp -> /mcp/ (307). Clients must use /mcp/ or follow redirects.
