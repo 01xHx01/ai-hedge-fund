@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, DateTime, Text, Boolean, JSON, ForeignKey
+from sqlalchemy import Column, Float, Integer, String, DateTime, Text, Boolean, JSON, ForeignKey
 from sqlalchemy.sql import func
 from .connection import Base
 
@@ -112,4 +112,14 @@ class ApiKey(Base):
     last_used = Column(DateTime(timezone=True), nullable=True)  # Track usage
 
 
- 
+class AnalystStats(Base):
+    """Performance statistics per analyst. D-02."""
+    __tablename__ = "analyst_stats"
+
+    analyst_id = Column(String(100), primary_key=True)
+    total_calls = Column(Integer, default=0, nullable=False)
+    bullish_calls = Column(Integer, default=0, nullable=False)
+    bearish_calls = Column(Integer, default=0, nullable=False)
+    neutral_calls = Column(Integer, default=0, nullable=False)
+    total_confidence = Column(Float, default=0.0, nullable=False)
+    last_called_at = Column(DateTime(timezone=True), nullable=True)
