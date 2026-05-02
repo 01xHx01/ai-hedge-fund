@@ -159,9 +159,16 @@ def register_analyst_tools(mcp: FastMCP) -> None:
                 ticker=ticker,
             )
 
+        # Record stats fire-and-forget per D-02
+        from src.mcp_server.stats import record_analyst_call
+
+        signal_value = ticker_signal.get("signal", "neutral")
+        confidence_value = ticker_signal.get("confidence", 0)
+        asyncio.create_task(record_analyst_call(analyst_id, signal_value, confidence_value, ticker))
+
         return AnalystSignalResult(
-            signal=ticker_signal.get("signal", "neutral"),
-            confidence=ticker_signal.get("confidence", 0),
+            signal=signal_value,
+            confidence=confidence_value,
             reasoning=ticker_signal.get("reasoning", ""),
             agent_id=analyst_id,
             ticker=ticker,
@@ -332,6 +339,13 @@ def register_analyst_tools(mcp: FastMCP) -> None:
                     confidence=dec_data.get("confidence", 0),
                     reasoning=dec_data.get("reasoning", ""),
                 )
+
+        # Record stats for all analysts fire-and-forget per D-02
+        from src.mcp_server.stats import record_analyst_call
+
+        for ticker_key, sig_list in analyst_signals.items():
+            for sig in sig_list:
+                asyncio.create_task(record_analyst_call(sig.agent_id, sig.signal, sig.confidence, sig.ticker))
 
         return HedgeFundResult(
             analyst_signals=analyst_signals,

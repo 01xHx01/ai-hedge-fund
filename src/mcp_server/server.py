@@ -16,12 +16,12 @@ mcp = FastMCP(
 
 
 def _register_tools() -> None:
-    """Register all tool modules per D-02.
+    """Register all tools, resources, and prompts per D-01/D-04/D-05.
 
     Called lazily to avoid circular imports at module level.
     """
-    from src.mcp_server.tools import register_all_tools
-    register_all_tools(mcp)
+    from src.mcp_server.tools import register_all
+    register_all(mcp)
 
 
 # ASGI app for mounting on FastAPI
