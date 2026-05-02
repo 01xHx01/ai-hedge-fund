@@ -45,12 +45,12 @@ Plans:
   3. An MCP client can read `analyst://{analyst_id}` resources to discover each analyst's profile and `analysts://list` to enumerate all 19 available analysts
   4. An MCP client can use the `analyze_stock`, `compare_analysts`, and `full_due_diligence` prompts to get pre-built workflow templates
   5. A `GET /health` request returns MCP server liveness and whether API keys and data sources are accessible
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
-- [ ] 02-03: TBD
+- [ ] 02-01: MCP Resources (analyst://) + Stats Infrastructure (Wave 1)
+- [ ] 02-02: MCP Prompts + Health Check (Wave 1)
+- [ ] 02-03: Registration Wiring + Transport Integration Tests (Wave 2)
 
 ### Phase 3: Docker Containerization & Agent Network
 **Goal**: The entire system runs in a single Docker container with Compose orchestration, and external agent containers can call MCP tools across the Docker network
@@ -77,5 +77,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. MCP Server Core & Tool Adapters | 3/3 | Complete | 2026-04-30 |
-| 2. Transport, Discovery & Health | 0/3 | Not started | - |
+| 2. Transport, Discovery & Health | 0/3 | Planning | - |
 | 3. Docker Containerization & Agent Network | 0/3 | Not started | - |
