@@ -1,0 +1,27 @@
+# Sample agent container - minimal MCP SDK client
+FROM python:3.11-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# Install only MCP SDK client (minimal footprint)
+RUN pip install --no-cache-dir "mcp[cli]>=1.25,<2"
+
+# Create non-root user (consistent with main Dockerfile)
+ARG UID=10001
+RUN adduser \
+    --disabled-password \
+    --gecos "" \
+    --home "/nonexistent" \
+    --shell "/sbin/nologin" \
+    --no-create-home \
+    --uid "${UID}" \
+    appuser
+
+COPY docker/agents/sample_agent.py .
+
+USER appuser
+
+CMD ["python", "sample_agent.py"]
