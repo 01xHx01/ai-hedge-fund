@@ -1,0 +1,30 @@
+{
+  "name": "AI Hedge Fund Dev",
+  "dockerComposeFile": ["../docker/docker-compose.dev.yml"],
+  "service": "mcp-server",
+  "workspaceFolder": "/app",
+  "shutdownAction": "stopCompose",
+  "remoteUser": "appuser",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+        "ms-python.isort",
+        "dbaeumer.vscode-eslint",
+        "eamodio.gitlens"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.black-formatter"
+        },
+        "isort.args": ["--profile", "black"]
+      }
+    }
+  },
+  "postCreateCommand": "poetry install && cd app/frontend && npm install",
+  "forwardPorts": [8000, 5173]
+}
