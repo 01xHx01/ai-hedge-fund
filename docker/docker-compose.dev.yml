@@ -42,6 +42,21 @@ services:
     networks:
       - hedge-fund-net
 
+  sample-agent:
+    build:
+      context: ..
+      dockerfile: docker/agents/Dockerfile.agent
+    container_name: sample-mcp-agent
+    environment:
+      MCP_SERVER_URL: http://mcp-server:8000/mcp/
+    depends_on:
+      mcp-server:
+        condition: service_started
+    networks:
+      - hedge-fund-net
+    profiles:
+      - demo
+
 networks:
   hedge-fund-net:
     driver: bridge
