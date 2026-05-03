@@ -1,22 +1,56 @@
-FROM python:3.11-slim
+# syntax=docker/dockerfile:1
+
+# Stage 1: Build React frontend (per D-01)
+FROM node:18-alpine AS frontend-builder
+WORKDIR /build
+# Copy dependency files first for layer caching
+COPY app/frontend/package.json app/frontend/package-lock.json* ./
+RUN npm ci
+# Copy source code
+COPY app/frontend/ .
+RUN npm run build
+# Output: /build/dist/
+
+# Stage 2: Python runtime (per D-02: python:3.11-slim)
+FROM python:3.11-slim AS runtime
 
 WORKDIR /app
 
-# Set PYTHONPATH to include the app directory
-ENV PYTHONPATH=/app
+# Environment variables
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app
 
-# Install Poetry
-RUN pip install poetry==1.7.1
+# Create non-root user (per D-04, DOCK-03)
+ARG UID=10001
+RUN adduser \
+    --disabled-password \
+    --gecos "" \
+    --home "/nonexistent" \
+    --shell "/sbin/nologin" \
+    --no-create-home \
+    --uid "${UID}" \
+    appuser
 
-# Copy only dependency files first for better caching
+# Install Poetry and Python dependencies (reusing existing Dockerfile pattern)
+RUN pip install --no-cache-dir poetry==1.7.1
 COPY pyproject.toml poetry.lock* /app/
-
-# Configure Poetry to not use a virtual environment
 RUN poetry config virtualenvs.create false \
-    && poetry install --no-interaction --no-ansi
+    && poetry install --no-interaction --no-ansi --no-root
 
-# Copy rest of the source code
+# Copy frontend build artifacts from Stage 1 (per D-03: FastAPI StaticFiles will be configured in Plan 02)
+COPY --from=frontend-builder /build/dist /app/app/frontend/dist
+
+# Copy application code
 COPY . /app/
 
-# Default command (will be overridden by Docker Compose)
-CMD ["python", "src/main.py"] 
+# Fix file ownership (per DOCK-03: non-root user needs write permissions)
+RUN chown -R appuser:appuser /app
+
+# Switch to non-root user
+USER appuser
+
+EXPOSE 8000
+
+# Production CMD: uvicorn running FastAPI (includes MCP /mcp mount)
+CMD ["uvicorn", "app.backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
