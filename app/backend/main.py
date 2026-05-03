@@ -1,8 +1,11 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 import logging
 import contextlib
+import os
 
 from app.backend.routes import api_router
 from app.backend.database.connection import engine
@@ -83,3 +86,20 @@ app.include_router(api_router)
 # Mount MCP sub-app per MCORE-01
 from src.mcp_server.server import mcp_app
 app.mount("/mcp", mcp_app)  # Note: FastAPI mount redirects /mcp -> /mcp/ (307). Clients must use /mcp/ or follow redirects.
+
+# Mount frontend static files (production mode only, per D-03)
+# StaticFiles must be mounted AFTER all API routes and MCP mount to avoid intercepting API requests
+frontend_dist = os.path.join(os.path.dirname(__file__), "..", "frontend", "dist")
+if os.path.isdir(frontend_dist):
+    # Mount static assets (JS, CSS, images)
+    assets_dir = os.path.join(frontend_dist, "assets")
+    if os.path.isdir(assets_dir):
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="static-assets")
+
+    # SPA fallback: serve index.html for all unmatched routes
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        file_path = os.path.join(frontend_dist, full_path)
+        if os.path.isfile(file_path):
+            return FileResponse(file_path)
+        return FileResponse(os.path.join(frontend_dist, "index.html"))
