@@ -25,4 +25,23 @@ data/
 
 # OS specific
 .DS_Store
-Thumbs.db 
+Thumbs.db
+
+# Planning and development tools
+.planning/
+.claude/
+.devcontainer/
+
+# Frontend build artifacts (rebuilt in Docker stage 1)
+app/frontend/node_modules/
+app/frontend/dist/
+
+# Docker files themselves
+docker/docker-compose*.yml
+docker/agents/
+docker/README.md
+
+# Python build artifacts
+*.egg-info/
+dist/
+build/
