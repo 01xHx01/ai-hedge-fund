@@ -657,22 +657,25 @@ if __name__ == "__main__":
 | A4 | 示例 agent 容器不需要 API 密钥（使用 server 端已配置的密钥） | Pattern 5 | agent 直接调用数据 API 时失败 |
 | A5 | 容器内 uvicorn --reload 配合 volume 挂载能正确检测文件变更 | Pattern 2 | 热更新不工作 |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **SQLite 数据库持久化**
    - What we know: SQLite 数据库文件在 `app/backend/hedge_fund.db`，volume 挂载会覆盖容器内数据库
    - What's unclear: 开发模式下是否需要持久化数据库（如使用 named volume），还是每次重建
    - Recommendation: 开发模式使用 named volume 挂载数据库文件路径，避免数据丢失
+	   - RESOLVED: 采用 Recommendation。开发模式 dev compose 暂不添加 named volume（每次重建可接受），后续按需添加
 
 2. **开发模式命令编排**
    - What we know: 开发模式需要同时运行 uvicorn（后端）和 vite（前端）
    - What's unclear: 使用 supervisord / sh -c "cmd1 & cmd2" / 两个独立服务
    - Recommendation: 使用 `sh -c "cmd1 & cmd2"` 简单方案（与现有 run.sh 模式一致），或考虑 Docker Compose 的两个服务
+	   - RESOLVED: 采用 Recommendation。Plan 02 docker-compose.dev.yml 使用 `sh -c "cmd1 & cmd2"` 方案
 
 3. **示例 agent 的 API 密钥需求**
    - What we know: MCP server 端已配置 API 密钥（通过 .env volume），agent 容器调用 MCP 工具时不需要自己的 API 密钥
    - What's unclear: agent 是否需要任何认证令牌（当前 MCP server 无认证）
    - Recommendation: agent 容器不需要 API 密钥，只需 MCP_SERVER_URL 环境变量
+	   - RESOLVED: 采用 Recommendation。Agent 容器只需 MCP_SERVER_URL 环境变量，不需要 API 密钥或认证令牌
 
 ## Environment Availability
 
