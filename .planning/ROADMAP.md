@@ -62,12 +62,13 @@ Plans:
   3. The container runs as a non-root user with MCP Streamable HTTP, FastAPI, and frontend ports exposed and accessible from the host
   4. A sample external agent container connects to the MCP server via Docker network using Streamable HTTP and successfully calls at least one analysis tool
   5. Developer can use VSCode Remote Containers with the Compose configuration for full IDE support inside the container
-**Plans**: 3 plans
+**Plans**: 4 plans
 
 Plans:
 - [x] 03-01: 多阶段 Dockerfile 重写 + .dockerignore 更新 (Wave 1)
 - [x] 03-02: 开发环境 Compose + FastAPI StaticFiles + Vite 配置 (Wave 2)
 - [x] 03-03: 示例 Agent 容器 + devcontainer + Docker 文档更新 (Wave 3)
+- [ ] 03-04: 修复前端 TypeScript 编译错误解除 Docker 构建阻塞 (Wave 4, gap closure)
 
 ## Progress
 
@@ -78,4 +79,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. MCP Server Core & Tool Adapters | 3/3 | Complete | 2026-04-30 |
 | 2. Transport, Discovery & Health | 0/3 | Planning | - |
-| 3. Docker Containerization & Agent Network | 0/3 | Planning | - |
+| 3. Docker Containerization & Agent Network | 3/4 | UAT Gap Closure | - |
