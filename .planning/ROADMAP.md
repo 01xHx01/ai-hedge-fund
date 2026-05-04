@@ -68,7 +68,7 @@ Plans:
 - [x] 03-01: 多阶段 Dockerfile 重写 + .dockerignore 更新 (Wave 1)
 - [x] 03-02: 开发环境 Compose + FastAPI StaticFiles + Vite 配置 (Wave 2)
 - [x] 03-03: 示例 Agent 容器 + devcontainer + Docker 文档更新 (Wave 3)
-- [x] 03-04: 修复前端 TypeScript 编译错误解除 Docker 构建阻塞 (Wave 4, gap closure)
+- [ ] 03-04: 修复 Dockerfile 基础镜像 (node:18-alpine -> node:18-slim) 解除 npm ci 崩溃 (Wave 1, gap closure)
 
 ## Progress
 
