@@ -31,12 +31,12 @@ MCP 服务器可靠地暴露所有核心交易分析能力，外部 agent 能通
 <!-- Current scope. Building toward these. -->
 
 - [x] MCP 服务器实现（暴露分析师、风险/组合、回测、数据获取能力为 MCP tools） — Validated in Phase 1: MCP Server Core
-- [ ] MCP stdio 传输支持（同容器/本地调用）
-- [ ] MCP Streamable HTTP 传输支持（跨容器网络调用）
-- [ ] Docker 单容器打包（MCP server + FastAPI + 前端 + 核心引擎）
-- [ ] Docker Compose 编排（开发用，含 volume 挂载代码热更新）
-- [ ] 外部 agent 容器可通过 Docker 网络调用 MCP server
-- [ ] VSCode 远程容器开发支持（Compose + 挂载模式）
+- [x] MCP stdio 传输支持（同容器/本地调用） — Validated in Phase 2: Transport Discovery & Health
+- [x] MCP Streamable HTTP 传输支持（跨容器网络调用） — Validated in Phase 2: Transport Discovery & Health
+- [x] Docker 单容器打包（MCP server + FastAPI + 前端 + 核心引擎） — Validated in Phase 3: Docker Containerization & Agent Network
+- [x] Docker Compose 编排（开发用，含 volume 挂载代码热更新） — Validated in Phase 3: Docker Containerization & Agent Network
+- [x] 外部 agent 容器可通过 Docker 网络调用 MCP server — Validated in Phase 3: Docker Containerization & Agent Network
+- [x] VSCode 远程容器开发支持（Compose + 挂载模式） — Validated in Phase 3: Docker Containerization & Agent Network
 
 ### Out of Scope
 
@@ -70,10 +70,10 @@ MCP 服务器可靠地暴露所有核心交易分析能力，外部 agent 能通
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| 单容器打包 | 用户选择，降低跨容器通信和运维复杂度 | — Pending |
-| MCP + FastAPI 共存 | 保留现有 REST API 兼容性，MCP 作为新接入层 | — Pending |
-| stdio + Streamable HTTP 双传输 | stdio 用于本地/同容器，HTTP 用于跨容器网络调用 | — Pending |
-| Compose + 挂载开发模式 | 用户选择，相比 devcontainer 更灵活 | — Pending |
+| 单容器打包 | 用户选择，降低跨容器通信和运维复杂度 | Done — Phase 3 |
+| MCP + FastAPI 共存 | 保留现有 REST API 兼容性，MCP 作为新接入层 | Done — Phase 1 |
+| stdio + Streamable HTTP 双传输 | stdio 用于本地/同容器，HTTP 用于跨容器网络调用 | Done — Phase 2 |
+| Compose + 挂载开发模式 | 用户选择，相比 devcontainer 更灵活 | Done — Phase 3 |
 
 ## Evolution
 
@@ -93,4 +93,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-26 after initialization*
+*Last updated: 2026-05-04 after Phase 3 completion*
