@@ -42,17 +42,17 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### MCP Transport
 
-- [ ] **TRNS-01**: stdio transport works for local/same-container MCP client connections
-- [ ] **TRNS-02**: Streamable HTTP transport works for cross-container network calls with `stateless_http=True`
-- [ ] **TRNS-03**: MCP server and FastAPI REST API coexist on single uvicorn process without port conflicts
+- [x] **TRNS-01**: stdio transport works for local/same-container MCP client connections
+- [x] **TRNS-02**: Streamable HTTP transport works for cross-container network calls with `stateless_http=True`
+- [x] **TRNS-03**: MCP server and FastAPI REST API coexist on single uvicorn process without port conflicts
 
 ### MCP Resources & Prompts
 
-- [ ] **RSRC-01**: Resource `analyst://{analyst_id}` returns analyst profile metadata
-- [ ] **RSRC-02**: Resource `analysts://list` returns all available analysts with descriptions
-- [ ] **RPMT-01**: Prompt `analyze_stock` provides template for stock analysis workflow
-- [ ] **RPMT-02**: Prompt `compare_analysts` provides template for multi-analyst comparison
-- [ ] **RPMT-03**: Prompt `full_due_diligence` provides template for comprehensive analysis
+- [x] **RSRC-01**: Resource `analyst://{analyst_id}` returns analyst profile metadata
+- [x] **RSRC-02**: Resource `analysts://list` returns all available analysts with descriptions
+- [x] **RPMT-01**: Prompt `analyze_stock` provides template for stock analysis workflow
+- [x] **RPMT-02**: Prompt `compare_analysts` provides template for multi-analyst comparison
+- [x] **RPMT-03**: Prompt `full_due_diligence` provides template for comprehensive analysis
 
 ### Error Handling
 
@@ -62,17 +62,17 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Docker Containerization
 
-- [ ] **DOCK-01**: Single Dockerfile builds container image with MCP server, FastAPI backend, and React frontend
-- [ ] **DOCK-02**: Dockerfile uses multi-stage build (Node.js for frontend, Python for backend)
-- [ ] **DOCK-03**: Container runs as non-root user
-- [ ] **DOCK-04**: Docker Compose file provides one-command development environment with volume mounts for hot-reload
-- [ ] **DOCK-05**: Docker Compose exposes MCP (Streamable HTTP), FastAPI, and frontend ports
-- [ ] **DOCK-06**: Docker Compose includes sample external agent container demonstrating MCP client connection
-- [ ] **DOCK-07**: Docker Compose networking enables cross-container MCP calls between agent and server
+- [x] **DOCK-01**: Single Dockerfile builds container image with MCP server, FastAPI backend, and React frontend
+- [x] **DOCK-02**: Dockerfile uses multi-stage build (Node.js for frontend, Python for backend)
+- [x] **DOCK-03**: Container runs as non-root user
+- [x] **DOCK-04**: Docker Compose file provides one-command development environment with volume mounts for hot-reload
+- [x] **DOCK-05**: Docker Compose exposes MCP (Streamable HTTP), FastAPI, and frontend ports
+- [x] **DOCK-06**: Docker Compose includes sample external agent container demonstrating MCP client connection
+- [x] **DOCK-07**: Docker Compose networking enables cross-container MCP calls between agent and server
 
 ### Health & Monitoring
 
-- [ ] **HLTH-01**: `/health` endpoint verifies MCP server liveness and dependency availability (API keys, data source)
+- [x] **HLTH-01**: `/health` endpoint verifies MCP server liveness and dependency availability (API keys, data source)
 
 ## v2 Requirements
 
@@ -130,22 +130,22 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ERR-01 | Phase 1 | Done (01-01) |
 | ERR-02 | Phase 1 | Done (01-01) |
 | ERR-03 | Phase 1 | Done (01-01) |
-| TRNS-01 | Phase 2 | Pending |
-| TRNS-02 | Phase 2 | Pending |
-| TRNS-03 | Phase 2 | Pending |
-| RSRC-01 | Phase 2 | Pending |
-| RSRC-02 | Phase 2 | Pending |
-| RPMT-01 | Phase 2 | Pending |
-| RPMT-02 | Phase 2 | Pending |
-| RPMT-03 | Phase 2 | Pending |
-| HLTH-01 | Phase 2 | Pending |
-| DOCK-01 | Phase 3 | Pending |
-| DOCK-02 | Phase 3 | Pending |
-| DOCK-03 | Phase 3 | Pending |
-| DOCK-04 | Phase 3 | Pending |
-| DOCK-05 | Phase 3 | Pending |
-| DOCK-06 | Phase 3 | Pending |
-| DOCK-07 | Phase 3 | Pending |
+| TRNS-01 | Phase 2 | Done (02-03) |
+| TRNS-02 | Phase 2 | Done (02-03) |
+| TRNS-03 | Phase 2 | Done (02-03) |
+| RSRC-01 | Phase 2 | Done (02-01, 02-03) |
+| RSRC-02 | Phase 2 | Done (02-01, 02-03) |
+| RPMT-01 | Phase 2 | Done (02-02, 02-03) |
+| RPMT-02 | Phase 2 | Done (02-02, 02-03) |
+| RPMT-03 | Phase 2 | Done (02-02, 02-03) |
+| HLTH-01 | Phase 2 | Done (02-02) |
+| DOCK-01 | Phase 3 | Done (03-01, 03-04) |
+| DOCK-02 | Phase 3 | Done (03-01, 03-04) |
+| DOCK-03 | Phase 3 | Done (03-01, 03-04) |
+| DOCK-04 | Phase 3 | Done (03-02, 03-04, 03-05) |
+| DOCK-05 | Phase 3 | Done (03-02) |
+| DOCK-06 | Phase 3 | Done (03-03) |
+| DOCK-07 | Phase 3 | Done (03-03) |
 
 **Coverage:**
 - v1 requirements: 37 total
@@ -154,4 +154,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-04-26*
-*Last updated: 2026-04-30 after plan 01-03 completion*
+*Last updated: 2026-05-05 after Phase 4 cleanup*
