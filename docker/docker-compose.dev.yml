@@ -12,18 +12,13 @@ services:
       - ../src:/app/src
       - ../app:/app/app
       - ../.env:/app/.env
-      # Anonymous volume prevents host node_modules from overwriting container's (Pitfall 7)
-      - /app/app/frontend/node_modules
     environment:
       PYTHONPATH: /app
       PYTHONUNBUFFERED: "1"
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
-    # Dev mode dual-process: uvicorn (backend hot-reload) + vite (frontend hot-reload) (per D-06)
-    command: >
-      sh -c "
-        cd /app/app/frontend && npm install && npx vite --host 0.0.0.0 --port 5173 &
-        cd /app && uvicorn app.backend.main:app --host 0.0.0.0 --port 8000 --reload
-      "
+    # Dev mode: use entrypoint script for proper dual-process management
+    # (Vite runs in a separate session to survive uvicorn reload signals)
+    entrypoint: ["/bin/sh", "/app/docker/entrypoint-dev.sh"]
     networks:
       - hedge-fund-net
 

@@ -1,6 +1,9 @@
 # syntax=docker/dockerfile:1
 # Development Dockerfile: extends production runtime with Node.js for Vite hot-reload
 # Used by docker-compose.dev.yml and .devcontainer/devcontainer.json
+#
+# Note: Runs as root (no USER directive) for bind mount compatibility.
+# Production Dockerfile uses USER appuser for security.
 
 FROM python:3.11-slim
 
@@ -11,7 +14,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app
 
-# Create non-root user (per D-04, DOCK-03)
+# Create non-root user (available for devcontainer remoteUser, but not default)
 ARG UID=10001
 RUN adduser \
     --disabled-password \
@@ -38,11 +41,5 @@ RUN apt-get update \
 
 # Copy application code (no frontend build -- dev mode uses Vite dev server)
 COPY . /app/
-
-# Fix file ownership (per DOCK-03: non-root user needs write permissions)
-RUN chown -R appuser:appuser /app
-
-# Switch to non-root user
-USER appuser
 
 EXPOSE 8000 5173
