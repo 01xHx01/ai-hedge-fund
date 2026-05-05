@@ -14,6 +14,9 @@ docker compose -f docker/docker-compose.dev.yml up --build
 
 ## Development Mode (Dual Hot-Reload)
 
+> **Note:** Development mode uses `docker/Dockerfile.dev` which includes Node.js for Vite hot-reload.
+> Production builds use `docker/Dockerfile` which is smaller (no Node.js in runtime).
+
 ```bash
 # Start with hot-reload for both Python backend and React frontend
 docker compose -f docker/docker-compose.dev.yml up

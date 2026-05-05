@@ -1,0 +1,45 @@
+# syntax=docker/dockerfile:1
+# Development Dockerfile: extends production runtime with Node.js for Vite hot-reload
+# Used by docker-compose.dev.yml and .devcontainer/devcontainer.json
+#
+# Note: Runs as root (no USER directive) for bind mount compatibility.
+# Production Dockerfile uses USER appuser for security.
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Environment variables
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app
+
+# Create non-root user (available for devcontainer remoteUser, but not default)
+ARG UID=10001
+RUN adduser \
+    --disabled-password \
+    --gecos "" \
+    --home "/nonexistent" \
+    --shell "/sbin/nologin" \
+    --no-create-home \
+    --uid "${UID}" \
+    appuser
+
+# Install Poetry and Python dependencies (reusing existing Dockerfile pattern)
+RUN pip install --no-cache-dir poetry==1.7.1
+COPY pyproject.toml poetry.lock* /app/
+RUN poetry config virtualenvs.create false \
+    && poetry install --no-interaction --no-ansi --no-root
+
+# Install Node.js for Vite dev server hot-reload (dev only, NOT in production Dockerfile)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy application code (no frontend build -- dev mode uses Vite dev server)
+COPY . /app/
+
+EXPOSE 8000 5173
