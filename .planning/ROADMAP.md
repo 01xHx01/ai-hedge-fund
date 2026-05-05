@@ -85,7 +85,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — REQUIREMENTS.md 复选框 + 可追溯表更新（Phase 2/3 的 16 项要求状态标记为 Done）
+- [x] 04-01-PLAN.md — REQUIREMENTS.md 复选框 + 可追溯表更新（Phase 2/3 的 16 项要求状态标记为 Done）
 - [ ] 04-02-PLAN.md — Vite proxy 死代码清理 + flow-service.ts 一致性修复 + Docker HEALTHCHECK + Alembic 迁移自动化
 
 ## Progress
