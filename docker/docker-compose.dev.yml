@@ -2,7 +2,7 @@ services:
   mcp-server:
     build:
       context: ..
-      dockerfile: docker/Dockerfile
+      dockerfile: docker/Dockerfile.dev
     container_name: ai-hedge-fund-dev
     ports:
       - "8000:8000"   # FastAPI + MCP Streamable HTTP (per D-07/D-08)
