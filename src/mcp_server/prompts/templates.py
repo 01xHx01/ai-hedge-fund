@@ -26,6 +26,11 @@ def register_workflow_prompts(mcp_server: FastMCP) -> None:
         model_name: str = "gpt-4.1",
     ) -> list[PromptMessage]:
         """Generate stock analysis workflow instructions. Per D-04 (imperative style)."""
+        analyst_hint = (
+            f'Or call `run_hedge_fund` with tickers=[\'{ticker}\']'
+            if analysts == "all"
+            else f"- Use only these analysts: {analysts}"
+        )
         instruction = f"""Analyze {ticker} using the following step-by-step workflow:
 
 ## Step 1: Gather Financial Data
@@ -35,7 +40,7 @@ def register_workflow_prompts(mcp_server: FastMCP) -> None:
 
 ## Step 2: Run Analyst Evaluation
 - Call `run_analyst` with ticker="{ticker}", analyst_id="<analyst_id>" for each analyst
-  {"Or call `run_hedge_fund` with tickers=[\"{ticker}\"]" if analysts == "all" else f"- Use only these analysts: {analysts}"}
+  {analyst_hint}
 - Note: set model_provider="{model_provider}", model_name="{model_name}" if custom model desired
 
 ## Step 3: Review Risk Assessment
@@ -62,11 +67,16 @@ Synthesize all results into a final recommendation with confidence score."""
         model_provider: str = "OpenAI",
     ) -> list[PromptMessage]:
         """Generate multi-analyst comparison workflow. Per D-04."""
+        analyst_hint = (
+            "- Use all 19 analysts for comprehensive comparison"
+            if analysts == "all"
+            else f"- Compare these specific analysts: {analysts}"
+        )
         instruction = f"""Compare analyst opinions for {ticker}:
 
 ## Step 1: Run All Relevant Analysts
 - Call `run_analyst` with ticker="{ticker}" for each analyst you want to compare
-  {"- Use all 19 analysts for comprehensive comparison" if analysts == "all" else f"- Compare these specific analysts: {analysts}"}
+  {analyst_hint}
 - Set model_provider="{model_provider}" for consistency
 
 ## Step 2: Compile Comparison Table
