@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: MCP Server Core & Tool Adapters** - FastMCP server with all analyst, data, risk, portfolio, and backtest tools plus error handling
 - [ ] **Phase 2: Transport, Discovery & Health** - Dual transport (stdio + Streamable HTTP), MCP Resources/Prompts, and health endpoint
 - [ ] **Phase 3: Docker Containerization & Agent Network** - Single-container Docker image, Compose orchestration, and external agent validation
-- [ ] **Phase 4: Milestone Cleanup & Debt Resolution** - Documentation updates, code cleanup, Docker HEALTHCHECK, and integration hardening from v1 audit
+- [x] **Phase 4: Milestone Cleanup & Debt Resolution** - Documentation updates, code cleanup, Docker HEALTHCHECK, and integration hardening from v1 audit
 
 ## Phase Details
 
@@ -86,7 +86,7 @@ Plans:
 
 Plans:
 - [x] 04-01-PLAN.md — REQUIREMENTS.md 复选框 + 可追溯表更新（Phase 2/3 的 16 项要求状态标记为 Done）
-- [ ] 04-02-PLAN.md — Vite proxy 死代码清理 + flow-service.ts 一致性修复 + Docker HEALTHCHECK + Alembic 迁移自动化
+- [x] 04-02-PLAN.md — Vite proxy 死代码清理 + flow-service.ts 一致性修复 + Docker HEALTHCHECK + Alembic 迁移自动化
 
 ## Progress
 
@@ -97,5 +97,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. MCP Server Core & Tool Adapters | 3/3 | Complete | 2026-04-30 |
 | 2. Transport, Discovery & Health | 0/3 | Planning | - |
-| 3. Docker Containerization & Agent Network | 4/5 | Gap Closure | - |
-| 4. Milestone Cleanup & Debt Resolution | 0/2 | Planning | - |
+| 3. Docker Containerization & Agent Network | 5/5 | Complete | - |
+| 4. Milestone Cleanup & Debt Resolution | 2/2 | Complete | 2026-05-05 |
