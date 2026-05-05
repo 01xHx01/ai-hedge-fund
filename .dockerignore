@@ -38,7 +38,6 @@ app/frontend/dist/
 
 # Docker files themselves
 docker/docker-compose*.yml
-docker/agents/
 docker/README.md
 
 # Python build artifacts

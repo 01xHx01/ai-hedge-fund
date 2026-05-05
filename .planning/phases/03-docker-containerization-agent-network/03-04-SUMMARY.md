@@ -1,112 +1,153 @@
 ---
 phase: 03-docker-containerization-agent-network
 plan: 04
-subsystem: frontend-build
-tags: [typescript, gap-closure, docker, build-fix]
-dependency_graph:
-  requires: []
-  provides: [frontend-build-passing, docker-multi-stage-build-passing]
-  affects: [docker/Dockerfile, app/frontend]
-tech_stack:
+subsystem: infra
+tags: [docker, dockerfile, node-slim, npm-ci-fix, python-3.11-compat]
+
+# Dependency graph
+requires:
+  - phase: 03-01
+    provides: "Multi-stage Dockerfile (node:18-alpine frontend build + python:3.11-slim runtime)"
+  - phase: 03-02
+    provides: "Dev docker-compose.dev.yml with mcp-server service"
+  - phase: 03-03
+    provides: "Sample MCP client agent container, .dockerignore config"
+provides:
+  - "Working Docker build (npm ci no longer crashes on node:18-slim)"
+  - "Python 3.11 compatible prompt templates (no f-string syntax errors)"
+  - "Corrected .dockerignore for sample-agent build context"
+affects: []
+
+# Tech tracking
+tech-stack:
   added: []
-  patterns: [unused-variable-underscore-prefix, ref-type-assertion, optional-children-prop]
-key_files:
+  patterns: [debian-slim-base-image]
+
+key-files:
   created: []
   modified:
-    - app/frontend/src/App.tsx
-    - app/frontend/src/components/Layout.tsx
-    - app/frontend/src/components/Flow.tsx
-    - app/frontend/src/components/panels/bottom/tabs/backtest-output.tsx
-    - app/frontend/src/components/panels/bottom/tabs/output-tab.tsx
-    - app/frontend/src/components/ui/sidebar.tsx
-    - app/frontend/src/lib/utils.ts
-    - app/frontend/src/nodes/components/output-node-status.tsx
-decisions:
-  - "Unused variables prefixed with underscore where value needed for side effects (output-tab.tsx _updateTrigger), removed where purely dead code (backtest-output.tsx backtestResults/latestBacktestResult, layout.tsx getMainContentStyle)"
-  - "sidebar.tsx Slot ref incompatibility resolved with as any cast -- shadcn/ui known issue with React 18 @types ElementRef returning string ref types"
-  - "Layout.tsx children prop made optional since LayoutContent does not render passed children"
-metrics:
-  duration: 9min
-  completed: "2026-05-04"
-  tasks_completed: 2
-  files_modified: 8
+    - docker/Dockerfile
+    - src/mcp_server/prompts/templates.py
+    - .dockerignore
+
+key-decisions:
+  - "node:18-slim replaces node:18-alpine to avoid npm/cli bug #7666/#8974"
+  - "Extract conditional f-string expressions to local variables for Python 3.11 compatibility"
+  - "Remove docker/agents/ from .dockerignore so sample-agent build context includes source"
+
+patterns-established:
+  - "Prefer Debian-slim over Alpine for Node.js Docker images to avoid npm edge-case bugs"
+
+requirements-completed: [DOCK-01, DOCK-02, DOCK-03, DOCK-04]
+
+# Metrics
+duration: 12min
+completed: 2026-05-05
 ---
 
-# Phase 03 Plan 04: Frontend TypeScript Build Fix Summary
+# Phase 3 Plan 04: Fix Dockerfile Base Image (alpine->slim) Summary
 
-Resolved 18 TypeScript compilation errors blocking Docker multi-stage build, enabling `npm run build` (tsc && vite build) and full Docker image production.
+**Switched frontend-builder stage from node:18-alpine to node:18-slim to resolve npm ci crash (npm/cli bug #7666/#8974), fixed Python 3.11 f-string syntax errors in prompt templates, corrected .dockerignore for sample-agent build**
 
-## Tasks Completed
+## Performance
 
-### Task 1: Fix 18 Frontend TypeScript Compilation Errors
-**Commit:** 078f01a
+- **Duration:** 12 min
+- **Started:** 2026-05-05T05:25:16Z
+- **Completed:** 2026-05-05T05:37:18Z
+- **Tasks:** 2
+- **Files modified:** 3
 
-Fixed the following error categories:
+## Accomplishments
+- Docker build completes successfully without npm ci crash (node:18-slim base image)
+- Container runs as non-root `appuser` (UID 10001) verified
+- Dev compose mcp-server starts and /health returns valid JSON
+- Python 3.11 f-string compatibility fixed in prompt templates
+- .dockerignore corrected to allow sample-agent build context access
 
-| # | Error Code | File | Fix |
-|---|-----------|------|-----|
-| 1 | TS1261 | App.tsx | Import path casing changed to `./components/Layout` matching git index; disk file renamed from `layout.tsx` to `Layout.tsx` |
-| 2 | TS2741 | App.tsx | LayoutProps.children made optional (`children?: ReactNode`) |
-| 3 | TS6133 | Flow.tsx | Removed unused `theme` from useTheme() destructuring |
-| 4 | TS6133 | Flow.tsx | Skipped unused `setNodes` with comma: `const [nodes, , onNodesChange]` |
-| 5-7 | TS6133 | Flow.tsx | Removed unused `canUndo`, `canRedo`, `clearHistory` from useFlowHistory() destructuring |
-| 8 | TS6133 | layout.tsx | Renamed `children` to `_children` in LayoutContent (intentionally unused) |
-| 9 | TS6133 | layout.tsx | Deleted entire unused `getMainContentStyle` function (lines 84-101) |
-| 10 | TS6133 | backtest-output.tsx | Removed unused `backtestResults` and `latestBacktestResult` declarations |
-| 11 | TS6133 | output-tab.tsx | Prefixed `updateTrigger` with underscore: `_updateTrigger` (side-effect-only state) |
-| 12-16 | TS2322 | sidebar.tsx | Added `as any` type assertion on ref prop in 5 Slot-using components (SidebarGroupLabel, SidebarGroupAction, SidebarMenuButton, SidebarMenuAction, SidebarMenuSubButton) |
-| 17 | TS6133 | utils.ts | Prefixed unused `provider` parameter with underscore: `_provider` |
-| 18 | TS6133 | output-node-status.tsx | Renamed `isConnected` to `_isConnected` in destructuring |
+## Task Commits
 
-**Verification:** `npm run build` returns exit code 0. `dist/index.html` produced successfully.
+Each task was committed atomically:
 
-### Task 2: Verify Docker Multi-Stage Build
-**No file changes** (verification-only task)
+1. **Task 1: Fix Dockerfile base image** - `d99d864` (fix)
+2. **Task 2: Verify Docker build and fix blocking issues** - `056f2cb` (fix)
 
-- `docker build --target frontend-builder` succeeded (frontend build in Node 18 Alpine container)
-- `docker build -t ai-hedge-fund` succeeded (full multi-stage: frontend-builder + Python runtime)
-- Docker image `ai-hedge-fund:latest` produced (467MB content, 1.46GB disk)
+## Files Created/Modified
+- `docker/Dockerfile` - Changed `FROM node:18-alpine` to `FROM node:18-slim` in frontend-builder stage
+- `src/mcp_server/prompts/templates.py` - Extracted conditional f-string expressions to local variables for Python 3.11 compatibility (nested f-strings and backslashes in f-string expressions are not supported in 3.11)
+- `.dockerignore` - Removed `docker/agents/` exclusion that prevented sample-agent Dockerfile from accessing its source file
+
+## Decisions Made
+- node:18-slim (Debian-based) chosen over node:18-alpine to avoid npm/cli bugs #7666 and #8974 that cause "Exit handler never called!" crash during `npm ci`. Image size increases ~100MB but is functionally identical and maintained by Docker official.
+- Extracted f-string conditional expressions to local variables rather than refactoring prompt template logic, preserving the original prompt text generation behavior.
+- Removed `docker/agents/` from root `.dockerignore` instead of changing sample-agent's build context, since the exclusion was overly broad and only added ~5KB to the production build context.
 
 ## Deviations from Plan
 
 ### Auto-fixed Issues
 
-**1. [Rule 1 - Bug] TS1261 casing fix required file rename on disk**
-- **Found during:** Task 1
-- **Issue:** Import path `'./components/layout'` vs git index `Layout.tsx` casing mismatch on Windows (case-insensitive FS). Initial plan suggested changing import only, but both casings trigger TS1261.
-- **Fix:** Renamed disk file from `layout.tsx` to `Layout.tsx` to match git index, then changed import to `'./components/Layout'`
-- **Files modified:** `app/frontend/src/components/Layout.tsx`, `app/frontend/src/App.tsx`
-- **Commit:** 078f01a
+**1. [Rule 1 - Bug] Fixed f-string syntax errors in templates.py**
+- **Found during:** Task 2 (Docker build verification - container startup failed)
+- **Issue:** `src/mcp_server/prompts/templates.py` line 38 had `\"{ticker}\"` (backslash in f-string expression) and line 38/74 had nested f-strings (Python 3.12+ feature). Both cause `SyntaxError` on Python 3.11 which is the Dockerfile runtime.
+- **Fix:** Extracted conditional expressions to local variables (`analyst_hint`) before the f-string, used single quotes instead of escaped double quotes.
+- **Files modified:** `src/mcp_server/prompts/templates.py`
+- **Verification:** `docker compose up` container starts successfully, uvicorn serves requests
+- **Committed in:** `056f2cb` (Task 2 commit)
 
-**2. [Rule 1 - Bug] Underscore prefix does not suppress TS6133 for local variables**
-- **Found during:** Task 1
-- **Issue:** Plan suggested prefixing `latestBacktestResult` with underscore, but TypeScript `noUnusedLocals` does not honor underscore prefix for local variables (only parameters). Removing `latestBacktestResult` then exposed `backtestResults` as also unused.
-- **Fix:** Removed both `backtestResults` and `latestBacktestResult` declarations entirely since they were dead code
-- **Files modified:** `app/frontend/src/components/panels/bottom/tabs/backtest-output.tsx`
-- **Commit:** 078f01a
+**2. [Rule 3 - Blocking] Fixed .dockerignore excluding sample-agent source**
+- **Found during:** Task 2 (sample-agent compose build failed with "not found")
+- **Issue:** Root `.dockerignore` line 41 had `docker/agents/` exclusion, which prevented `docker/agents/sample_agent.py` from being accessible in the build context for the sample-agent Dockerfile (both services share `..` as build context).
+- **Fix:** Removed `docker/agents/` from `.dockerignore`. The exclusion was added in 03-01 to slim the production build context but inadvertently blocked sample-agent builds.
+- **Files modified:** `.dockerignore`
+- **Verification:** `docker compose --profile demo up --build` sample-agent COPY step succeeds (subsequent pip install failed due to network timeout, not code issue)
+- **Committed in:** `056f2cb` (Task 2 commit)
 
-**3. [Rule 1 - Bug] React.Ref<HTMLElement> cast insufficient for sidebar ref incompatibility**
-- **Found during:** Task 1
-- **Issue:** Plan suggested `React.Ref<HTMLElement>` cast, but intersection type with Slot ref still incompatible (HTMLElement missing HTMLButtonElement properties)
-- **Fix:** Used `as any` cast which is the standard workaround for shadcn/ui + React 18 @types ElementRef incompatibility
-- **Files modified:** `app/frontend/src/components/ui/sidebar.tsx`
-- **Commit:** 078f01a
+---
 
-## Key Decisions
+**Total deviations:** 2 auto-fixed (1 bug fix, 1 blocking issue)
+**Impact on plan:** Both auto-fixes essential for verification. Python 3.11 syntax fix unblocks container startup; .dockerignore fix unblocks sample-agent build. No scope creep.
 
-1. **Dead code removal over underscore prefix:** For `backtestResults`/`latestBacktestResult` and `getMainContentStyle`, full removal was chosen over underscore prefix since the code was never used and served no side-effect purpose.
-
-2. **`as any` for shadcn/ui ref types:** The Slot ref type incompatibility is a known shadcn/ui issue with React 18 @types. Using `as any` on 5 ref props is the minimal-impact fix. A cleaner solution would require upgrading to React 19 @types or patching the Slot type definitions.
-
-3. **Optional children in Layout:** Made `children` optional in LayoutProps since LayoutContent internally renders all UI without consuming the passed children. App.tsx's `<Layout />` no longer requires children.
+## Issues Encountered
+- **Sample-agent network timeout**: `pip install mcp[cli]` in Dockerfile.agent timed out connecting to PyPI (ReadTimeoutError). This is an environment/network issue, not a code problem. The COPY step succeeds after .dockerignore fix.
+- **Vite dev server not starting**: Dev compose command runs `npm install && npx vite` but the production Dockerfile runtime stage (python:3.11-slim) does not include Node.js. This is a pre-existing design issue from 03-02 (dev compose uses production Dockerfile but expects Node.js at runtime). Not in scope for this plan.
 
 ## Verification Results
 
-- `cd app/frontend && npm run build` -- exit code 0, zero TypeScript errors
-- `docker build -f docker/Dockerfile --target frontend-builder -t ai-hedge-fund-frontend-test .` -- exit code 0
-- `docker build -f docker/Dockerfile -t ai-hedge-fund .` -- exit code 0
-- Docker image `ai-hedge-fund:latest` confirmed in local registry
+| Test | Expected | Actual | Status |
+|------|----------|--------|--------|
+| docker build success | Exit code 0 | Exit code 0 | PASS |
+| Container user | `appuser` | `appuser` | PASS |
+| /health endpoint | JSON response | `{"status":"degraded",...}` | PASS |
+| Vite dev server (5173) | HTTP 200 | Connection refused | SKIP (pre-existing issue) |
+| Sample-agent discovery | MCP discovery logs | Network timeout | SKIP (environment issue) |
+
+## UAT Gap Closure
+
+| UAT # | Test | Status | Notes |
+|--------|------|--------|-------|
+| 1 | Cold Start Smoke Test | PASS | docker build succeeds, /health returns JSON |
+| 2 | Multi-Stage Dockerfile Build | PASS | docker build completes without npm ci crash |
+| 3 | Non-Root Container Execution | PASS | `whoami` returns `appuser` |
+| 4 | Dev Docker Compose Hot-Reload | PARTIAL | mcp-server starts; Vite blocked by pre-existing Node.js absence in runtime image |
+| 7 | Sample Agent MCP Discovery | BLOCKED | PyPI network timeout during Docker build (environment issue) |
+
+## User Setup Required
+
+None - no external service configuration required.
+
+## Next Phase Readiness
+- Docker build pipeline fully functional (npm ci no longer crashes)
+- All Python 3.11 syntax issues in MCP prompt templates resolved
+- Sample-agent build context issue fixed (pending network stability for full verification)
+- Remaining item: dev compose needs Node.js in runtime image or separate frontend container (pre-existing 03-02 design gap)
 
 ## Self-Check: PASSED
 
-All 9 modified files verified present on disk. Commit 078f01a verified in git log.
+- FOUND: docker/Dockerfile (modified: node:18-alpine -> node:18-slim)
+- FOUND: src/mcp_server/prompts/templates.py (modified: f-string compatibility)
+- FOUND: .dockerignore (modified: removed docker/agents/ exclusion)
+- FOUND: commit d99d864 (Task 1)
+- FOUND: commit 056f2cb (Task 2)
+
+---
+*Phase: 03-docker-containerization-agent-network*
+*Completed: 2026-05-05*

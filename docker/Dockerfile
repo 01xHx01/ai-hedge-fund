@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Stage 1: Build React frontend (per D-01)
-FROM node:18-alpine AS frontend-builder
+FROM node:18-slim AS frontend-builder
 WORKDIR /build
 # Copy dependency files first for layer caching
 COPY app/frontend/package.json app/frontend/package-lock.json* ./
