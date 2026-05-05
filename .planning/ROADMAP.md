@@ -15,6 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: MCP Server Core & Tool Adapters** - FastMCP server with all analyst, data, risk, portfolio, and backtest tools plus error handling
 - [ ] **Phase 2: Transport, Discovery & Health** - Dual transport (stdio + Streamable HTTP), MCP Resources/Prompts, and health endpoint
 - [ ] **Phase 3: Docker Containerization & Agent Network** - Single-container Docker image, Compose orchestration, and external agent validation
+- [ ] **Phase 4: Milestone Cleanup & Debt Resolution** - Documentation updates, code cleanup, Docker HEALTHCHECK, and integration hardening from v1 audit
 
 ## Phase Details
 
@@ -71,13 +72,30 @@ Plans:
 - [x] 03-04: 修复 Dockerfile 基础镜像 (node:18-alpine -> node:18-slim) 解除 npm ci 崩溃 (Wave 1, gap closure)
 - [x] 03-05: 创建 Dockerfile.dev 修复开发模式 Vite 热更新 (Wave 1, gap closure)
 
+### Phase 4: Milestone Cleanup & Debt Resolution
+**Goal**: All documentation reflects v1 implementation state, code debt from milestone audit is resolved, and Docker infrastructure is production-hardened
+**Depends on**: Phase 1, Phase 2, Phase 3
+**Requirements**: (none — cleanup phase, no new functional requirements)
+**Success Criteria** (what must be TRUE):
+  1. REQUIREMENTS.md all 37 v1 checkboxes are `[x]` and traceability table statuses are "Done"
+  2. Vite proxy rules in vite.config.ts are removed (dead code eliminated)
+  3. flow-service.ts uses VITE_API_URL environment variable like other service files
+  4. Dockerfile and Dockerfile.dev include HEALTHCHECK instruction targeting /health endpoint
+  5. Alembic migration is integrated into Docker startup (entrypoint or init script)
+**Plans**: 2 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — REQUIREMENTS.md 复选框 + 可追溯表更新（Phase 2/3 的 16 项要求状态标记为 Done）
+- [ ] 04-02-PLAN.md — Vite proxy 死代码清理 + flow-service.ts 一致性修复 + Docker HEALTHCHECK + Alembic 迁移自动化
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3
+Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. MCP Server Core & Tool Adapters | 3/3 | Complete | 2026-04-30 |
 | 2. Transport, Discovery & Health | 0/3 | Planning | - |
 | 3. Docker Containerization & Agent Network | 4/5 | Gap Closure | - |
+| 4. Milestone Cleanup & Debt Resolution | 0/2 | Planning | - |
