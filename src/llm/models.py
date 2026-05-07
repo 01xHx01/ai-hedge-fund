@@ -214,6 +214,12 @@ def get_model(model_name: str, model_provider: ModelProvider, api_keys: dict = N
         # users in mainland China can override via MOONSHOT_BASE_URL=https://api.moonshot.cn/v1.
         base_url = os.getenv("MOONSHOT_BASE_URL") or os.getenv("KIMI_BASE_URL") or "https://api.moonshot.ai/v1"
         return ChatOpenAI(model=model_name, api_key=api_key, base_url=base_url)
+    elif model_provider == ModelProvider.ALIBABA:
+        api_key = (api_keys or {}).get("DASHSCOPE_API_KEY") or os.getenv("DASHSCOPE_API_KEY")
+        if not api_key:
+            raise ValueError("DashScope API key not found. Please make sure DASHSCOPE_API_KEY is set in your .env file or provided via API keys.")
+        base_url = os.getenv("DASHSCOPE_BASE_URL") or "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        return ChatOpenAI(model=model_name, api_key=api_key, base_url=base_url)
     elif model_provider == ModelProvider.XAI:
         api_key = (api_keys or {}).get("XAI_API_KEY") or os.getenv("XAI_API_KEY")
         if not api_key:

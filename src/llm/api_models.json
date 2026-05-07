@@ -75,6 +75,11 @@
     "provider": "OpenRouter"
   },
   {
+    "display_name": "Qwen 3.5 Plus",
+    "model_name": "qwen3.5-plus",
+    "provider": "Alibaba"
+  },
+  {
     "display_name": "GigaChat-2-Max",
     "model_name": "GigaChat-2-Max",
     "provider": "GigaChat"
