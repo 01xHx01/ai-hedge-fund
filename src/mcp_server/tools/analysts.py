@@ -97,7 +97,6 @@ def register_analyst_tools(mcp: FastMCP) -> None:
             model_name: LLM model name (e.g., gpt-4.1, claude-3-opus)
             api_keys: Optional API keys dict
         """
-        from src.mcp_server.api_keys import resolve_api_key
         from src.utils.analysts import ANALYST_CONFIG
 
         # Validate analyst_id per ANLY-03
@@ -105,15 +104,6 @@ def register_analyst_tools(mcp: FastMCP) -> None:
             available = list(ANALYST_CONFIG.keys())
             raise ToolError(
                 f"Unknown analyst: {analyst_id}. Available analysts: {available}"
-            )
-
-        # API key check per D-06
-        api_key = resolve_api_key("financial_datasets", api_keys)
-        if not api_key:
-            raise ToolError(
-                "No API key found for financial_datasets. "
-                "Provide via api_keys parameter, configure in the database, "
-                "or set FINANCIAL_DATASETS_API_KEY environment variable."
             )
 
         # Default date range
@@ -199,17 +189,7 @@ def register_analyst_tools(mcp: FastMCP) -> None:
             show_reasoning: Whether to show detailed agent reasoning
             api_keys: Optional API keys dict
         """
-        from src.mcp_server.api_keys import resolve_api_key
         from src.main import create_workflow
-
-        # API key check per D-06
-        api_key = resolve_api_key("financial_datasets", api_keys)
-        if not api_key:
-            raise ToolError(
-                "No API key found for financial_datasets. "
-                "Provide via api_keys parameter, configure in the database, "
-                "or set FINANCIAL_DATASETS_API_KEY environment variable."
-            )
 
         # Default dates
         if end_date is None:

@@ -93,16 +93,7 @@ def register_risk_portfolio_tools(mcp: FastMCP) -> None:
             model_name: LLM model name
             api_keys: Optional API keys dict
         """
-        from src.mcp_server.api_keys import resolve_api_key
         from src.agents.risk_manager import risk_management_agent
-
-        api_key = resolve_api_key("financial_datasets", api_keys)
-        if not api_key:
-            raise ToolError(
-                "No API key found for financial_datasets. "
-                "Provide via api_keys parameter, configure in the database, "
-                "or set FINANCIAL_DATASETS_API_KEY environment variable."
-            )
 
         if end_date is None:
             end_date = datetime.now().strftime("%Y-%m-%d")
@@ -172,16 +163,7 @@ def register_risk_portfolio_tools(mcp: FastMCP) -> None:
             model_name: LLM model name
             api_keys: Optional API keys dict
         """
-        from src.mcp_server.api_keys import resolve_api_key
         from src.agents.portfolio_manager import portfolio_management_agent
-
-        api_key = resolve_api_key("financial_datasets", api_keys)
-        if not api_key:
-            raise ToolError(
-                "No API key found for financial_datasets. "
-                "Provide via api_keys parameter, configure in the database, "
-                "or set FINANCIAL_DATASETS_API_KEY environment variable."
-            )
 
         if end_date is None:
             end_date = datetime.now().strftime("%Y-%m-%d")

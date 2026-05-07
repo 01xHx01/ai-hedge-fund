@@ -46,18 +46,8 @@ def register_backtest_tools(mcp: FastMCP) -> None:
             model_name: LLM model name
             api_keys: Optional API keys dict
         """
-        from src.mcp_server.api_keys import resolve_api_key
         from src.backtesting.engine import BacktestEngine
         from src.main import create_workflow
-
-        # API key check per D-06
-        api_key = resolve_api_key("financial_datasets", api_keys)
-        if not api_key:
-            raise ToolError(
-                "No API key found for financial_datasets. "
-                "Provide via api_keys parameter, configure in the database, "
-                "or set FINANCIAL_DATASETS_API_KEY environment variable."
-            )
 
         # Progress notification per BACK-02
         if ctx:
