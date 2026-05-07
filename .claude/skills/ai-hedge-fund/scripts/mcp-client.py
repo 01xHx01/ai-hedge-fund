@@ -68,7 +68,7 @@ def _send_request(method: str, params: dict, timeout: int = DEFAULT_TIMEOUT) -> 
             body = resp.read().decode("utf-8")
     except urllib.error.URLError as e:
         print(f"[错误] MCP 服务器未启动或连接失败: {e}", file=sys.stderr)
-        print("请先运行: poetry run python src/mcp_server/__main__.py --transport http", file=sys.stderr)
+        print("请先运行: docker compose up mcp-server", file=sys.stderr)
         sys.exit(1)
     except Exception as e:
         print(f"[错误] 请求失败: {e}", file=sys.stderr)
@@ -193,7 +193,7 @@ def cmd_health(args: list[str]) -> None:
             http_ok = resp.status == 200 or resp.status == 405  # 405=Method Not Allowed 也是正常的
     except urllib.error.URLError:
         print("[状态] MCP 服务器未启动")
-        print("启动命令: poetry run python src/mcp_server/__main__.py --transport http")
+        print("启动命令: docker compose up mcp-server")
         sys.exit(1)
     except Exception as e:
         print(f"[状态] 连接检查失败: {e}")

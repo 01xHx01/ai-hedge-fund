@@ -19,10 +19,11 @@ allowed-tools: Bash(curl *) Bash(python *)
 python .claude/skills/ai-hedge-fund/scripts/mcp-client.py health
 ```
 
-如果服务器离线，提示用户先启动：
+如果服务器离线，提示用户先启动 Docker 容器：
 ```bash
-poetry run python src/mcp_server/__main__.py --transport http
+docker compose up mcp-server
 ```
+服务器地址：`http://localhost:8000/mcp`
 
 检查 API key 配置：
 ```bash
@@ -150,7 +151,7 @@ python .claude/skills/ai-hedge-fund/scripts/mcp-client.py health
 
 ## 注意事项
 
-- 服务器必须先启动（`poetry run python src/mcp_server/__main__.py --transport http`）
+- 服务器必须先启动（`docker compose up mcp-server`），Docker 容器名 `ai-hedge-fund-dev`
 - 分析耗时：单分析师约 30 秒，完整管道 2-5 分钟，回测最长 10 分钟
 - 支持 A 股代码（如 600519 茅台、000001 平安、300750 宁德时代）
 - 详细 API 参数说明见 reference.md
