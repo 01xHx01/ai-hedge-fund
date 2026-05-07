@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-05-06)
 Phase: None (milestone complete)
 Plan: None
 Status: Milestone v1.0 complete
-Last activity: 2026-05-07 - Completed quick task 260507-f8q: 测试mcp服务器的完整功能，分析茅台股票 600519
+Last activity: 2026-05-07 - Completed quick task 260507-km3: 为这个mcpserver 的使用设计skill
 
 Progress: [██████████] 100% — v1.0 SHIPPED
 
@@ -71,6 +71,7 @@ None.
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
 | 260507-f8q | 测试mcp服务器的完整功能，分析茅台股票 600519 | 2026-05-07 | 837c6ca | Verified | [260507-f8q-mcp-600519](./quick/260507-f8q-mcp-600519/) |
+| 260507-km3 | 为这个mcpserver 的使用设计skill | 2026-05-07 | c91cd48 | Verified | [260507-km3-mcpserver-skill](./quick/260507-km3-mcpserver-skill/) |
 
 ## Session Continuity
 
