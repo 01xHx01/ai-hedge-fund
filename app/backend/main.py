@@ -83,9 +83,13 @@ app.add_middleware(
 # Include all routes
 app.include_router(api_router)
 
-# Mount MCP sub-app per MCORE-01
+# Register MCP Streamable HTTP route directly (not mount) per MCORE-01
+# streamable_http_app() creates a Starlette app with internal /mcp route.
+# Using mount("/mcp", ...) would create /mcp/mcp — instead, extract the route
+# and register it directly on FastAPI so the endpoint is at /mcp as expected.
 from src.mcp_server.server import mcp_app
-app.mount("/mcp", mcp_app)  # Note: FastAPI mount redirects /mcp -> /mcp/ (307). Clients must use /mcp/ or follow redirects.
+for route in mcp_app.routes:
+    app.routes.insert(0, route)
 
 # Mount frontend static files (production mode only, per D-03)
 # StaticFiles must be mounted AFTER all API routes and MCP mount to avoid intercepting API requests

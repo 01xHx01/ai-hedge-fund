@@ -21,7 +21,7 @@ from mcp.client.streamable_http import streamable_http_client
 
 # Per D-11: Use service name DNS within Docker network
 # Note: trailing slash /mcp/ to avoid FastAPI 307 redirect
-MCP_URL = os.environ.get("MCP_SERVER_URL", "http://mcp-server:8000/mcp/")
+MCP_URL = os.environ.get("MCP_SERVER_URL", "http://mcp-server:8000/mcp")
 
 
 async def main():

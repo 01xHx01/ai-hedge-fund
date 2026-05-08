@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker compose *)",
+      "Bash(npx --yes ctx7@latest library \"python-sdk\" \"Model Context Protocol Python SDK official server\")",
+      "WebSearch",
+      "Bash(npx --yes ctx7@latest library modelcontextprotocol \"Model Context Protocol Python SDK\")",
+      "Bash(MSYS_NO_PATHCONV=1 npx --yes ctx7@latest docs \"/modelcontextprotocol/python-sdk\" \"FastMCP resource template context lifespan server configuration\")",
+      "Bash(npx --yes ctx7@latest library \"python-sdk\" \"MCP model context protocol python server\")",
+      "Bash(npx --yes ctx7@latest docs /modelcontextprotocol/python-sdk \"FastMCP server streamable HTTP transport stdio tools resources\")",
+      "Bash(npx --yes ctx7@latest docs /modelcontextprotocol/python-sdk \"running MCP server mounting ASGI FastAPI integration transport configuration\")",
+      "Bash(MSYS_NO_PATHCONV=1 npx --yes ctx7@latest docs //modelcontextprotocol/python-sdk \"FastMCP server streamable HTTP transport stdio tools resources\")",
+      "Bash(MSYS_NO_PATHCONV=1 npx --yes ctx7@latest docs //modelcontextprotocol/python-sdk \"running MCP server mounting ASGI FastAPI integration\")",
+      "Bash(npx --yes ctx7@latest docs \"modelcontextprotocol/python-sdk\" \"FastMCP server streamable HTTP transport stdio tools resources\")",
+      "Bash(npx --yes ctx7@latest docs \"modelcontextprotocol/python-sdk\" \"running MCP server mounting ASGI FastAPI integration transport configuration\")",
+      "Bash(MSYS_NO_PATHCONV=1 npx --yes ctx7@latest docs \"/modelcontextprotocol/python-sdk\" \"tool decorator async return types error handling validation schema\")",
+      "Bash(MSYS_NO_PATHCONV=1 npx --yes ctx7@latest docs \"/modelcontextprotocol/python-sdk\" \"MCPServer run stdio streamable-http transport server configuration\")",
+      "Bash(MSYS_NO_PATHCONV=1 npx --yes ctx7@latest docs //websites/fastapi_tiangolo \"FastAPI mounting sub-applications Starlette middleware lifespan\")",
+      "Bash(pip index *)",
+      "Bash(pip install *)",
+      "Bash(MSYS_NO_PATHCONV=1 npx --yes ctx7@latest docs \"/modelcontextprotocol/python-sdk\" \"server resource prompt template dynamic\")",
+      "Bash(poetry run *)",
+      "Bash(npx --yes ctx7@latest library mcp-python \"MCP Python SDK\")",
+      "Bash(npx --yes ctx7@latest library modelcontextprotocol \"MCP Python SDK official\")",
+      "Bash(npx --yes ctx7@latest docs /modelcontextprotocol/python-sdk \"FastMCP server streamable HTTP stdio transport FastAPI coexistence\")",
+      "Bash(npx --yes ctx7@latest library fastmcp \"FastMCP Python server\")",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(npm view *)",
+      "Bash(pip show *)",
+      "Bash(MSYS_NO_PATHCONV=1 npx --yes ctx7@latest docs /modelcontextprotocol/python-sdk \"tool context report_progress error handling isError structured output\")",
+      "Bash(MSYS_NO_PATHCONV=1 npx --yes ctx7@latest docs /modelcontextprotocol/python-sdk \"FastMCP lifespan stateless_http stdio transport run\")",
+      "Bash(MSYS_NO_PATHCONV=1 npx --yes ctx7@latest docs /modelcontextprotocol/python-sdk \"error handling isError CallToolResult tool error response\")",
+      "Skill(gsd:code-review)",
+      "Skill(gsd:code-review:*)",
+      "Skill(gsd-code-review)",
+      "Skill(gsd-code-review:*)",
+      "Skill(gsd-plan-phase)",
+      "Skill(gsd-plan-phase:*)"
+    ]
+  }
+}

@@ -38,9 +38,10 @@ COPY pyproject.toml poetry.lock* /app/
 RUN poetry config virtualenvs.create false \
     && poetry install --no-interaction --no-ansi --no-root
 
-# Install curl for Docker HEALTHCHECK
+# Install system dependencies for akshare (Chinese A-share data source)
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl \
+    && apt-get install -y --no-install-recommends \
+       gcc g++ libxml2-dev libxslt1-dev curl \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
