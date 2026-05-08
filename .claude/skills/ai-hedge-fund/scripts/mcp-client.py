@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """AI Hedge Fund MCP HTTP JSON-RPC 2.0 客户端脚本。
 
 通过 Streamable HTTP 协议与 MCP 服务器通信。

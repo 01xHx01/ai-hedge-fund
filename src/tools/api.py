@@ -305,6 +305,8 @@ def search_line_items(
         invested_capital = (total_assets or 0) - (current_liabilities or 0)
         roic = net_income / invested_capital if net_income and invested_capital and invested_capital > 0 else None
 
+        book_value_per_share = equity / shares if equity and shares and shares > 0 else None
+
         # 折旧摊销：用累计折旧当期变化近似
         depreciation_and_amortization = None
         idx = sorted_balance_periods.index(rp) if rp in sorted_balance_periods else -1
@@ -345,6 +347,7 @@ def search_line_items(
             operating_cash_flow=ocf,
             dividends_and_other_cash_distributions=dividends,
             return_on_invested_capital=roic,
+            book_value_per_share=book_value_per_share,
             depreciation_and_amortization=depreciation_and_amortization,
         )
         results.append(item)
