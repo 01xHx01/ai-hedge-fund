@@ -15,7 +15,7 @@
 7. **Mohnish Pabrai 智能体** — Dhandho 投资者，低风险中寻找翻倍机会
 8. **Nassim Taleb 智能体** — 黑天鹅风险分析师，关注尾部风险、反脆弱和不对称收益
 9. **Peter Lynch 智能体** — 实用投资者，在日常生活中寻找"十倍股"
-10. **Phil Fisher 智能体** — 严谨的成长投资者，使用深入的"闲聊"调研法
+10. **Phil Fisher 智能体** — 严谨的成长投资者，使用深入的实地调研（Scuttlebutt）法
 11. **Rakesh Jhunjhunwala 智能体** — 印度大牛市
 12. **Stanley Druckenmiller 智能体** — 宏观传奇，猎寻具有成长潜力的不对称机会
 13. **Warren Buffett 智能体** — 奥马哈先知，以合理价格寻找优秀公司
@@ -59,6 +59,7 @@
 - [支持的 LLM 提供商](#支持的-llm-提供商)
 - [智能体列表](#智能体列表)
 - [贡献指南](#贡献指南)
+- [功能请求](#功能请求)
 - [许可证](#许可证)
 
 ## 系统要求
@@ -323,7 +324,7 @@ AI 对冲基金提供基于 React + React Flow 的可视化 Web 界面，适合�
 | 7 | Mohnish Pabrai | Dhandho 投资者，低风险中寻找翻倍机会 |
 | 8 | Nassim Taleb | 黑天鹅风险分析师，关注尾部风险、反脆弱和不对称收益 |
 | 9 | Peter Lynch | 实用投资者，在日常生活中寻找"十倍股" |
-| 10 | Phil Fisher | 严谨的成长投资者，使用深入的"闲聊"调研法 |
+| 10 | Phil Fisher | 严谨的成长投资者，使用深入的实地调研（Scuttlebutt）法 |
 | 11 | Rakesh Jhunjhunwala | 印度大牛市 |
 | 12 | Stanley Druckenmiller | 宏观传奇，猎寻具有成长潜力的不对称机会 |
 | 13 | Warren Buffett | 奥马哈先知，以合理价格寻找优秀公司 |
@@ -343,6 +344,10 @@ AI 对冲基金提供基于 React + React Flow 的可视化 Web 界面，适合�
 5. 创建 Pull Request
 
 **重要提示：** 请保持 Pull Request 小而专注，这样更容易审查和合并。
+
+## 功能请求
+
+如果你有功能建议，请在 [Issues](https://github.com/virattt/ai-hedge-fund/issues) 中提交，并确保添加 `enhancement` 标签。
 
 ## 许可证
 
